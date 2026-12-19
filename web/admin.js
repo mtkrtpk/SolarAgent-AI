@@ -14,6 +14,7 @@
     statusFilter: '',
     searchQuery: '',
     editingProject: null,
+    chatProject: null,
     statusChart: null,
     powerChart: null,
   };
@@ -149,6 +150,12 @@
     $('mRateVal').textContent = `${s.usd_try_rate} TL/$`;
     $('mActiveUsers').textContent = `${m.active_users} aktif ekip üyesi`;
 
+    if ($('pendingApprovalCountBadge')) {
+      const pCnt = m.pending_approval_count || 0;
+      $('pendingApprovalCountBadge').textContent = String(pCnt);
+      $('pendingApprovalCountBadge').classList.toggle('hidden', pCnt === 0);
+    }
+
     // Populate Settings Form
     $('setCompanyName').value = s.company_name;
     $('setUsdTry').value = s.usd_try_rate;
@@ -198,6 +205,7 @@
       draft: 0,
       engineering_review: 0,
       proposal_sent: 0,
+      pending_approval: 0,
       approved: 0,
       rejected: 0,
     };
@@ -209,10 +217,10 @@
     state.statusChart = new Chart(statusCanvas.getContext('2d'), {
       type: 'doughnut',
       data: {
-        labels: ['Taslak', 'Mühendislik', 'Sunuldu', 'Onaylandı', 'İptal'],
+        labels: ['Taslak', 'Mühendislik', 'Sunuldu', 'Onay Bekliyor', 'Onaylandı', 'İptal'],
         datasets: [{
-          data: [counts.draft, counts.engineering_review, counts.proposal_sent, counts.approved, counts.rejected],
-          backgroundColor: ['#94A3B8', '#3B82F6', '#F59E0B', '#10B981', '#EF4444'],
+          data: [counts.draft, counts.engineering_review, counts.proposal_sent, counts.pending_approval, counts.approved, counts.rejected],
+          backgroundColor: ['#94A3B8', '#3B82F6', '#0EA5E9', '#F59E0B', '#10B981', '#EF4444'],
           borderWidth: 2,
           borderColor: '#FFFFFF',
         }],
@@ -279,11 +287,13 @@
       return;
     }
 
+    const isAdmin = state.user && state.user.role === 'admin';
     const statusOpts = [
       ['draft', 'Taslak'],
       ['engineering_review', 'Mühendislik İncelemede'],
       ['proposal_sent', 'Teklif Sunuldu'],
-      ['approved', 'Onaylandı / Sözleşme'],
+      ['pending_approval', '⏳ Admin Onayı Bekliyor'],
+      ['approved', '✅ Onaylandı / Sözleşme'],
       ['rejected', 'İptal'],
     ];
 
@@ -294,9 +304,14 @@
       const discHtml = p.discount_pct > 0 ? `<div class="disc-tag">-%${p.discount_pct} İndirimli</div>` : '';
       const trTxt = p.transformer_kva > 0 ? ` • ${p.transformer_kva} kVA TR` : '';
       const parcelTxt = p.parcel_label ? ` (${p.parcel_label})` : '';
+      const msgCnt = p.message_count || 0;
+      const isPending = p.status === 'pending_approval';
 
       const selectHtml = `<select class="status-select" data-pid="${p.id}">
-        ${statusOpts.map(([val, lbl]) => `<option value="${val}" ${p.status === val ? 'selected' : ''}>${lbl}</option>`).join('')}
+        ${statusOpts.map(([val, lbl]) => {
+          const lockOpt = (val === 'approved' && !isAdmin && p.status !== 'approved') ? 'disabled' : '';
+          return `<option value="${val}" ${p.status === val ? 'selected' : ''} ${lockOpt}>${lbl}</option>`;
+        }).join('')}
       </select>`;
 
       tr.innerHTML = `
@@ -325,6 +340,9 @@
         <td>${selectHtml}</td>
         <td>
           <div class="row-actions">
+            <button type="button" class="act-btn chat-btn ${isPending ? 'pending' : ''} btn-chat-proj" data-pid="${p.id}" title="Proje İçi Mesajlaşma &amp; Admin Onayı">
+              💬 ${isPending && isAdmin ? 'Onayla' : 'Mesaj'} (${msgCnt})
+            </button>
             <a class="act-btn studio" href="/studio.html?project_id=${p.id}">3D Aç →</a>
             <button type="button" class="act-btn btn-print-proj" data-pid="${p.id}" title="Yazdırılabilir Teklif Özeti">🖨</button>
             <button type="button" class="act-btn btn-edit-proj" data-pid="${p.id}">Detay</button>
@@ -349,6 +367,13 @@
           alert(err.message);
           loadProjectsList();
         }
+      });
+    });
+
+    tbody.querySelectorAll('.btn-chat-proj').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const found = state.projects.find((x) => x.id === parseInt(btn.dataset.pid, 10));
+        if (found) openProjectChatModal(found);
       });
     });
 
@@ -385,6 +410,11 @@
     state.editingProject = p;
     $('editProjId').value = String(p.id);
     $('editProjTitle').value = p.title;
+    const isAdmin = state.user && state.user.role === 'admin';
+    const approvedOpt = $('editProjStatus').querySelector('option[value="approved"]');
+    if (approvedOpt) {
+      approvedOpt.disabled = !isAdmin && p.status !== 'approved';
+    }
     $('editProjStatus').value = p.status;
     $('editProjDiscount').value = p.discount_pct || 0;
     $('editProjNotes').value = p.notes || '';
@@ -412,6 +442,102 @@
       • Trafo: ${rs.transformer_summary || (p.transformer_kva ? `${p.transformer_kva} kVA` : 'AG Bağlantı')}
     `;
     $('projectEditDialog').showModal();
+  }
+
+  // ── Project Internal Messaging & Admin Approval Modal ────────────────
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function updateChatModalHeader(p) {
+    $('chatDialogTitle').textContent = `${p.project_code} — Proje İçi Mesajlaşma & Onay`;
+    $('chatProjMeta').textContent = `${p.customer_name} (${p.city}) • ${p.system_kwp} kWp • $${Math.round(p.capex_usd).toLocaleString('tr-TR')}`;
+    const badge = $('chatProjStatusBadge');
+    badge.textContent = p.status_label || p.status;
+    badge.classList.toggle('approved', p.status === 'approved');
+
+    const isAdmin = state.user && state.user.role === 'admin';
+    $('btnRequestAdminApproval').classList.toggle('hidden', isAdmin || p.status === 'approved');
+    $('btnAdminApproveProj').classList.toggle('hidden', !isAdmin);
+    $('btnAdminRequestRevision').classList.toggle('hidden', !isAdmin);
+  }
+
+  function renderProjectChatThread(items) {
+    const box = $('chatThreadBox');
+    if (!items || !items.length) {
+      box.innerHTML = '<div style="text-align:center;color:#64748B;font-size:0.8rem;padding:2rem 1rem;">Henüz bu proje için mesaj yazılmadı. İlk notu aşağıdan ekleyebilirsiniz.</div>';
+      return;
+    }
+    box.innerHTML = items
+      .map((m) => {
+        const isMine = state.user && m.user_id === state.user.id;
+        const decTag = m.decision_tag || '';
+        const decHtml = m.decision_label
+          ? `<div class="pm-decision ${escapeHtml(decTag)}">${escapeHtml(m.decision_label)}</div>`
+          : '';
+        return `
+          <div class="pm-bubble role-${escapeHtml(m.sender_role)} ${isMine ? 'mine' : ''}">
+            <div class="pm-meta">
+              <strong>${escapeHtml(m.sender_name)} <span style="font-weight:500;color:#64748B;">(${escapeHtml(m.sender_role_label)})</span></strong>
+              <span>${escapeHtml((m.created_at || '').slice(0, 16))}</span>
+            </div>
+            <div class="pm-text">${escapeHtml(m.message)}</div>
+            ${decHtml}
+          </div>
+        `;
+      })
+      .join('');
+    box.scrollTop = box.scrollHeight;
+  }
+
+  async function openProjectChatModal(p) {
+    state.chatProject = p;
+    window.__solarAgentContext = p;
+    updateChatModalHeader(p);
+    $('inpProjectChatMsg').value = '';
+    $('chatThreadBox').innerHTML = '<div style="padding:1.5rem;text-align:center;color:#64748B;font-size:0.8rem;">Mesajlar yükleniyor...</div>';
+    $('projectChatDialog').showModal();
+    try {
+      const data = await apiFetch(`/api/projects/${p.id}/messages`);
+      if (data.project) {
+        state.chatProject = data.project;
+        updateChatModalHeader(data.project);
+      }
+      renderProjectChatThread(data.items || []);
+    } catch (err) {
+      $('chatThreadBox').innerHTML = `<div style="padding:1rem;color:#B91C1C;">${escapeHtml(err.message)}</div>`;
+    }
+  }
+
+  async function submitProjectChatAction(decision = '') {
+    if (!state.chatProject) return;
+    const msg = $('inpProjectChatMsg').value.trim();
+    if (!msg && !decision) {
+      $('inpProjectChatMsg').focus();
+      return;
+    }
+    try {
+      const res = await apiFetch(`/api/projects/${state.chatProject.id}/messages`, {
+        method: 'POST',
+        body: JSON.stringify({ message: msg, decision }),
+      });
+      $('inpProjectChatMsg').value = '';
+      if (res.project) {
+        state.chatProject = res.project;
+        updateChatModalHeader(res.project);
+      }
+      renderProjectChatThread(res.items || []);
+      if (decision === 'request_approval') showToast('Proje Admin onayına gönderildi');
+      else if (decision === 'approve') showToast('Teklif resmi olarak onaylandı ✓');
+      else if (decision === 'revision') showToast('Ekibe revizyon talebi iletildi');
+      else showToast('Mesaj gönderildi');
+      refreshDashboardAndProjects();
+    } catch (err) {
+      alert(err.message);
+    }
   }
 
   // ── Team & Audit Management (Admin) ──────────────────────────────────
@@ -766,6 +892,24 @@
     });
 
     $('btnCloseProjDialog').addEventListener('click', () => $('projectEditDialog').close());
+    if ($('btnCloseChatDialog')) {
+      $('btnCloseChatDialog').addEventListener('click', () => $('projectChatDialog').close());
+    }
+    if ($('projectChatForm')) {
+      $('projectChatForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        submitProjectChatAction('');
+      });
+    }
+    if ($('btnRequestAdminApproval')) {
+      $('btnRequestAdminApproval').addEventListener('click', () => submitProjectChatAction('request_approval'));
+    }
+    if ($('btnAdminApproveProj')) {
+      $('btnAdminApproveProj').addEventListener('click', () => submitProjectChatAction('approve'));
+    }
+    if ($('btnAdminRequestRevision')) {
+      $('btnAdminRequestRevision').addEventListener('click', () => submitProjectChatAction('revision'));
+    }
     $('projectEditForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const pid = parseInt($('editProjId').value, 10);

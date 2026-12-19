@@ -30,12 +30,12 @@ def run_all_tests() -> None:
         for route in (
             "/", "/studio.html", "/admin.html",
             "/landing.css", "/studio.css", "/admin.css",
-            "/landing.js", "/panel3d.js", "/app.js", "/scene3d.js", "/admin.js",
+            "/landing.js", "/panel3d.js", "/app.js", "/scene3d.js", "/admin.js", "/chatbot.js",
             "/api/health", "/api/presets",
         ):
             r = guest.get(route)
             assert r.status_code == 200, f"Route {route} failed: {r.status_code}"
-        print("[PASS] 1. All 13 web & API public routes returned HTTP 200")
+        print("[PASS] 1. All 14 web & API public routes returned HTTP 200")
 
         # 2. Guest mode works for Studio /api/analyze, blocked on CRM/Admin
         me_guest = guest.get("/api/auth/me").json()
@@ -122,20 +122,43 @@ def run_all_tests() -> None:
         assert api_c.delete("/api/projects/2", headers=hdr(sales_tok)).status_code == 403
         print("[PASS] 4. RBAC verified (403 on settings/users/other-owner delete, sales 8% discount cap)")
 
-        # 5. Project Round-Trip Restoration & Update
+        # 5. Project Round-Trip Restoration, Internal Chat & Admin-Only Final Approval
         fetched = api_c.get(f"/api/projects/{saved_proj['id']}", headers=hdr(eng_tok))
         assert fetched.status_code == 200
         fp = fetched.json()["project"]
         assert fp["request_payload"]["roof_type"] == "gable"
         assert len(fp["request_payload"]["latlon_outer"]) == 4
 
-        patched = api_c.patch(f"/api/projects/{saved_proj['id']}", headers=hdr(eng_tok), json={
+        # Non-admin CANNOT directly mark a project as 'approved'
+        eng_direct_approve = api_c.patch(f"/api/projects/{saved_proj['id']}", headers=hdr(eng_tok), json={
             "status": "approved",
-            "notes": "Mühendislik statik kontrolü onaylandı.",
+            "notes": "Mühendislik statik kontrolü tamam.",
         })
-        assert patched.status_code == 200
-        assert patched.json()["project"]["status"] == "approved"
-        print("[PASS] 5. Studio <-> SQLite CRM project save, reload, and engineering approval verified")
+        assert eng_direct_approve.status_code == 400
+
+        # Sales/Engineer posts approval request message -> transitions to 'pending_approval'
+        req_app = api_c.post(f"/api/projects/{saved_proj['id']}/messages", headers=hdr(sales_tok), json={
+            "message": "Teklifi gönderdim, %5 iskonto ile onaylar mısınız?",
+            "decision": "request_approval",
+        })
+        assert req_app.status_code == 200, req_app.text
+        assert req_app.json()["project"]["status"] == "pending_approval"
+
+        # Non-admin CANNOT execute 'approve' decision in chat
+        assert api_c.post(f"/api/projects/{saved_proj['id']}/messages", headers=hdr(eng_tok), json={
+            "message": "Ben onaylıyorum",
+            "decision": "approve",
+        }).status_code == 403
+
+        # Admin replies in chat and approves -> transitions to 'approved'
+        adm_app = api_c.post(f"/api/projects/{saved_proj['id']}/messages", headers=hdr(admin_tok), json={
+            "message": "Statik ve iskonto uygun, sözleşme onaylandı.",
+            "decision": "approve",
+        })
+        assert adm_app.status_code == 200, adm_app.text
+        assert adm_app.json()["project"]["status"] == "approved"
+        assert len(adm_app.json()["items"]) >= 3
+        print("[PASS] 5. Studio <-> CRM reload, internal project chat thread & Admin-only approval workflow verified")
 
         # 6. Live Admin Pricing & FX Rate Propagation to Financial Engine
         upd_set = api_c.put("/api/admin/settings", headers=hdr(admin_tok), json={
@@ -186,7 +209,26 @@ def run_all_tests() -> None:
         assert len(dash["audit_logs"]) >= 5
         assert dash["metrics"]["total_projects"] >= 3
         print("[PASS] 7. Team creation, self-lockout guard, instant session revocation & audit logs verified")
-        print("\n=== ALL PAKET 3 B2B SAAS TESTS PASSED (7/7) ===")
+
+        # 8. Context-Aware SolarAgent AI Assistant Bot (/api/chat)
+        bot_gen = guest.post("/api/chat", json={
+            "message": "Proje içi mesajlaşma ve Admin onayı nasıl çalışır?",
+            "page": "admin",
+        })
+        assert bot_gen.status_code == 200, bot_gen.text
+        assert "Admin" in bot_gen.json()["reply"]
+
+        bot_ctx = guest.post("/api/chat", json={
+            "message": "Bu projede amortisman ve maliyet özeti nedir?",
+            "page": "studio",
+            "project_context": an_data,
+        })
+        assert bot_ctx.status_code == 200, bot_ctx.text
+        bot_body = bot_ctx.json()
+        assert bot_body["has_project_context"] is True
+        assert str(an_data["financial_result"]["payback_years"]) in bot_body["reply"] or "Amortisman" in bot_body["reply"]
+        print("[PASS] 8. Context-aware SolarAgent AI Assistant Bot (/api/chat) verified")
+        print("\n=== ALL PAKET 3 B2B SAAS, APPROVAL CHAT & AI BOT TESTS PASSED (8/8) ===")
 
 
 if __name__ == "__main__":

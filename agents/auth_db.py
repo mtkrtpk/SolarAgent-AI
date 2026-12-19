@@ -22,6 +22,7 @@ VALID_PROJECT_STATUSES = {
     "draft",
     "engineering_review",
     "proposal_sent",
+    "pending_approval",
     "approved",
     "rejected",
 }
@@ -36,6 +37,7 @@ STATUS_LABELS_TR = {
     "draft": "Taslak",
     "engineering_review": "Mühendislik İncelemede",
     "proposal_sent": "Müşteriye Teklif Sunuldu",
+    "pending_approval": "Admin Onayı Bekliyor",
     "approved": "Onaylandı / Sözleşme",
     "rejected": "İptal / Kaybedildi",
 }
@@ -181,6 +183,17 @@ def init_saas_db() -> None:
                 detail TEXT NOT NULL,
                 created_at TEXT NOT NULL
             );
+
+            CREATE TABLE IF NOT EXISTS project_messages (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+                user_id INTEGER,
+                sender_name TEXT NOT NULL,
+                sender_role TEXT NOT NULL,
+                message TEXT NOT NULL,
+                decision_tag TEXT NOT NULL DEFAULT '',
+                created_at TEXT NOT NULL
+            );
             """
         )
 
@@ -296,7 +309,7 @@ def init_saas_db() -> None:
                     "Konya",
                     "19410/10",
                     "land_parcel",
-                    "proposal_sent",
+                    "pending_approval",
                     3.0,
                     "Müşteriye 1×2500 kVA trafo köşkü dahil anahtar teslim ön teklif iletildi.",
                     24511.4,
@@ -382,6 +395,56 @@ def init_saas_db() -> None:
                     now,
                 ),
             )
+
+        msg_count = conn.execute("SELECT COUNT(*) FROM project_messages").fetchone()[0]
+        if msg_count == 0:
+            p1_exists = conn.execute("SELECT id FROM projects WHERE id = 1").fetchone()
+            if p1_exists:
+                conn.executemany(
+                    """
+                    INSERT INTO project_messages (
+                        project_id, user_id, sender_name, sender_role, message, decision_tag, created_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    [
+                        (
+                            1,
+                            2,
+                            "Ahmet Yılmaz",
+                            "engineer",
+                            "Karatay 19410/10 sahasında 5m çekme mesafesi ve 1×2500 kVA trafo köşkü parsel sınırları içinde doğrulandı.",
+                            "",
+                            now,
+                        ),
+                        (
+                            1,
+                            3,
+                            "Zeynep Kaya",
+                            "sales",
+                            "Müşteri %3 kurumsal iskonto ile sözleşmeye hazır. Teklifi gönderdim, son onayınızı rica ederim.",
+                            "request_approval",
+                            now,
+                        ),
+                    ],
+                )
+            p2_exists = conn.execute("SELECT id FROM projects WHERE id = 2").fetchone()
+            if p2_exists:
+                conn.execute(
+                    """
+                    INSERT INTO project_messages (
+                        project_id, user_id, sender_name, sender_role, message, decision_tag, created_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        2,
+                        1,
+                        "Muhammed Taha Karatopak",
+                        "admin",
+                        "Statik beşik çatı raporu ve fiyatlandırma uygun, sözleşme onayı verildi.",
+                        "approve",
+                        now,
+                    ),
+                )
 
 
 # ── Audit Logging ────────────────────────────────────────────────────────────
@@ -739,7 +802,16 @@ def list_projects(user: dict[str, Any], status_filter: str = "", search_q: str =
     where_sql = f"WHERE {' AND '.join(clauses)}" if clauses else ""
     with _db_conn() as conn:
         rows = conn.execute(f"SELECT * FROM projects {where_sql} ORDER BY id DESC", params).fetchall()
-        return [_project_row_to_dict(r, include_blobs=False) for r in rows]
+        msg_counts = {
+            r["project_id"]: r["cnt"]
+            for r in conn.execute("SELECT project_id, COUNT(*) AS cnt FROM project_messages GROUP BY project_id").fetchall()
+        }
+        items = []
+        for r in rows:
+            d = _project_row_to_dict(r, include_blobs=False)
+            d["message_count"] = int(msg_counts.get(d["id"], 0))
+            items.append(d)
+        return items
 
 
 def get_project_by_id(project_id: int) -> Optional[dict[str, Any]]:
@@ -771,6 +843,8 @@ def save_project(
     status = data.get("status") or "draft"
     if status not in VALID_PROJECT_STATUSES:
         status = "draft"
+    if status == "approved" and actor["role"] != "admin":
+        status = "pending_approval"
 
     req_payload = data.get("request_payload") or {}
     res_summary = data.get("result_summary") or {}
@@ -871,6 +945,17 @@ def save_project(
             )
             saved_row = conn.execute("SELECT * FROM projects WHERE id = ?", (cur.lastrowid,)).fetchone()
             action_tag = "PROJECT_CREATE"
+            if status == "pending_approval" or notes:
+                init_msg = notes or "3D Stüdyodan teklif oluşturuldu ve Admin onayına sunuldu."
+                dec_tag = "request_approval" if status == "pending_approval" else ""
+                conn.execute(
+                    """
+                    INSERT INTO project_messages (
+                        project_id, user_id, sender_name, sender_role, message, decision_tag, created_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (cur.lastrowid, actor["id"], actor["full_name"], actor["role"], init_msg, dec_tag, now),
+                )
 
         saved = _project_row_to_dict(saved_row, include_blobs=True)
 
@@ -899,9 +984,11 @@ def update_project_meta(
             raise ValueError("Proje bulunamadı.")
 
         next_status = status if (status in VALID_PROJECT_STATUSES) else row["status"]
-        # Sales reps cannot mark engineering_review -> approved without admin/engineer if needed,
-        # Actually sales reps CAN mark customer acceptance ('proposal_sent', 'approved', 'rejected'),
-        # while discount cap is strictly enforced for sales:
+        if next_status == "approved" and row["status"] != "approved" and actor["role"] != "admin":
+            raise ValueError(
+                "Projeyi 'Onaylandı' durumuna yalnızca Sistem Yöneticisi (Admin) getirebilir. "
+                "Lütfen projeyi 'Admin Onayı Bekliyor' olarak onaya gönderin."
+            )
         next_disc = float(discount_pct) if discount_pct is not None else float(row["discount_pct"])
         if next_disc < 0.0:
             next_disc = 0.0
@@ -971,6 +1058,7 @@ def get_dashboard_metrics() -> dict[str, Any]:
     pipeline_usd = round(sum(float(r["capex_usd"]) for r in proj_rows if r["status"] != "rejected"), 2)
     approved_usd = round(sum(float(r["capex_usd"]) for r in proj_rows if r["status"] == "approved"), 2)
     approved_count = sum(1 for r in proj_rows if r["status"] == "approved")
+    pending_approval_count = sum(1 for r in proj_rows if r["status"] == "pending_approval")
     by_status = {st: sum(1 for r in proj_rows if r["status"] == st) for st in VALID_PROJECT_STATUSES}
 
     return {
@@ -980,6 +1068,120 @@ def get_dashboard_metrics() -> dict[str, Any]:
         "pipeline_usd": pipeline_usd,
         "approved_usd": approved_usd,
         "approved_count": approved_count,
+        "pending_approval_count": pending_approval_count,
         "active_users": active_users,
         "by_status": by_status,
+    }
+
+
+# ── Project Internal Messaging & Approval Thread ─────────────────────────────
+
+DECISION_LABELS_TR = {
+    "": "",
+    "request_approval": "Admin Onayı İstendi",
+    "approve": "Admin Tarafından Onaylandı",
+    "revision": "Revizyon / Düzeltme İstendi",
+}
+
+
+def list_project_messages(project_id: int) -> list[dict[str, Any]]:
+    init_saas_db()
+    with _db_conn() as conn:
+        exists = conn.execute("SELECT id FROM projects WHERE id = ?", (project_id,)).fetchone()
+        if not exists:
+            raise ValueError("Proje bulunamadı.")
+        rows = conn.execute(
+            "SELECT * FROM project_messages WHERE project_id = ? ORDER BY id ASC",
+            (project_id,),
+        ).fetchall()
+        out = []
+        for r in rows:
+            d = dict(r)
+            d["sender_role_label"] = ROLE_LABELS_TR.get(d["sender_role"], d["sender_role"])
+            d["decision_label"] = DECISION_LABELS_TR.get(d.get("decision_tag", ""), "")
+            out.append(d)
+        return out
+
+
+def add_project_message(
+    project_id: int,
+    message: str,
+    actor: dict[str, Any],
+    decision: str = "",
+) -> dict[str, Any]:
+    """Post a message to a project's internal thread and optionally trigger an approval workflow transition."""
+    init_saas_db()
+    clean_msg = (message or "").strip()
+    clean_dec = (decision or "").strip()
+    if clean_dec not in ("", "request_approval", "approve", "revision"):
+        raise ValueError("Geçersiz onay aksiyonu.")
+
+    if clean_dec in ("approve", "revision") and actor["role"] != "admin":
+        raise ValueError("Yalnızca Sistem Yöneticisi (Admin) resmi onay veya revizyon kararı verebilir.")
+
+    if not clean_msg:
+        if clean_dec == "request_approval":
+            clean_msg = "Teklif kontrol edildi, Admin onayınıza sunulmuştur."
+        elif clean_dec == "approve":
+            clean_msg = "Teklif ve teknik parametreler incelendi, onaylanmıştır."
+        elif clean_dec == "revision":
+            clean_msg = "Teklif üzerinde revizyon yapılması rica olunur."
+        else:
+            raise ValueError("Mesaj metni boş bırakılamaz.")
+
+    now = _now_iso()
+    new_status: Optional[str] = None
+    if clean_dec == "request_approval":
+        new_status = "pending_approval"
+    elif clean_dec == "approve":
+        new_status = "approved"
+    elif clean_dec == "revision":
+        new_status = "engineering_review"
+
+    with _db_conn() as conn:
+        proj_row = conn.execute("SELECT * FROM projects WHERE id = ?", (project_id,)).fetchone()
+        if not proj_row:
+            raise ValueError("Proje bulunamadı.")
+
+        cur = conn.execute(
+            """
+            INSERT INTO project_messages (
+                project_id, user_id, sender_name, sender_role, message, decision_tag, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?)
+            """,
+            (project_id, actor["id"], actor["full_name"], actor["role"], clean_msg, clean_dec, now),
+        )
+        msg_row = dict(
+            conn.execute("SELECT * FROM project_messages WHERE id = ?", (cur.lastrowid,)).fetchone()
+        )
+        msg_row["sender_role_label"] = ROLE_LABELS_TR.get(msg_row["sender_role"], msg_row["sender_role"])
+        msg_row["decision_label"] = DECISION_LABELS_TR.get(clean_dec, "")
+
+        if new_status:
+            conn.execute(
+                "UPDATE projects SET status = ?, updated_at = ? WHERE id = ?",
+                (new_status, now, project_id),
+            )
+        else:
+            conn.execute("UPDATE projects SET updated_at = ? WHERE id = ?", (now, project_id))
+
+        updated_proj = _project_row_to_dict(
+            conn.execute("SELECT * FROM projects WHERE id = ?", (project_id,)).fetchone(),
+            include_blobs=False,
+        )
+
+    audit_action = {
+        "request_approval": "APPROVAL_REQUEST",
+        "approve": "ADMIN_APPROVE",
+        "revision": "ADMIN_REVISION",
+    }.get(clean_dec, "PROJECT_MESSAGE")
+    log_audit(
+        actor,
+        audit_action,
+        f"{updated_proj['project_code']} — {clean_msg[:110]}",
+    )
+    return {
+        "message": msg_row,
+        "project": updated_proj,
+        "items": list_project_messages(project_id),
     }

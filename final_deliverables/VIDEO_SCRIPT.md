@@ -45,8 +45,9 @@
   2. **`2D AutoCAD Paftası`** sekmesine tıkla → zoom yap.
   3. **`Tek Hat (SLD), BoM & ROI`** sekmesine tıkla → otomatik **IEC 60617 Tek Hat Şemasını**, **Malzeme Listesini (BoM)** ve **%0.5/yıl panel yaşlanmalı 25 yıllık nakit akışını** göster.
   4. Sağ üstten **`AutoCAD (.dxf)`** ve **`Teklif Raporu (.pdf)`** indirip PDF'i hızlıca açıp göster *(vektörel 2D CAD çizimi + finansal tablo)*.
+  5. Sağ alttaki **`☀ AI Mühendis Asistan`** balonuna tıkla → hazır çiplerden *"Bu projede trafo ve OG hücre seçimi nasıl yapıldı?"* sorusuna basıp botun o anki projenin gerçek kWp/trafo verilerini okuyarak cevap verdiğini göster!
 - **Konuşma:**
-  - *EN:* "For rooftop projects, engineers can switch between Flat, Triangular Gable, and Shed 3D roofs—and notice the heavy transformer sits outside on ground level so zero roof panels are wasted. In one click we inspect the 2D AutoCAD blueprint, an IEC 60617 Single-Line Diagram with AG/OG currents, the full Bill of Materials, and download layered `.dxf` and branded `.pdf` client proposals."
+  - *EN:* "For rooftop projects, engineers can switch between Flat, Triangular Gable, and Shed 3D roofs—and notice the heavy transformer sits outside on ground level so zero roof panels are wasted. In one click we inspect the 2D AutoCAD blueprint, an IEC 60617 Single-Line Diagram, the full Bill of Materials, download layered `.dxf` and branded `.pdf` proposals, and even query our context-aware AI Engineering Assistant on the bottom right, which answers technical questions grounded strictly in the active plant's verified numbers."
 
 ### 4:40 – 6:10 | Kurumsal B2B SaaS Portalı: Admin / Mühendis / Satıcı *(Sekme 3: `/admin.html`)*
 - **Ekranda Göster:**
@@ -54,9 +55,10 @@
   2. **4 KPI kartı + 2 canlı Chart.js grafiğini** (Teklif Hunisi & kWp/Bütçe) ve **`Excel / CSV İndir`** butonunu göster.
   3. **`Şirket Fiyat, Kur & Katalog`** sekmesine geç → **White-Label Logo Yükleme**, canlı `USD/TRY` kuru, 7 ölçek kademesinde `$/kWp` fiyatları ve **Satış Maks. İndirim Limiti (`%8`)** alanlarını göster.
   4. **`Ekip & Kullanıcı Yönetimi`** ve **`Sistem Denetim Kayıtları (Audit Trail)`** sekmelerini kısaca göster.
-  5. Bir projenin yanındaki **`3D Aç →`** butonuna basıp stüdyoda birebir geri yüklendiğini (veya **`🖨`** yazdırılabilir teklifi) göster.
+  5. Projeler tablosunda **`💬 Onayla (2)`** butonuna bas → Satıcı ve Mühendisin yazdığı mesajları göster → cevap yazıp **`✅ Teklifi Onayla`** butonuna bas *(sadece Admin resmi sözleşme onayı verebiliyor!)*.
+  6. Bir projenin yanındaki **`3D Aç →`** butonuna basıp stüdyoda birebir geri yüklendiğini göster.
 - **Konuşma:**
-  - *EN:* "For IE344 commercialization, we built a complete B2B SaaS portal backed by SQLite and PBKDF2-SHA256 authentication with strict Role-Based Access Control for Admin, Engineer, and Sales roles. Admins manage live USD/TRY rates, scale-tiered $/kWp pricing, white-label company logos for PDFs, team accounts, and security audit logs—while Sales reps are governed by maximum discount policies and can re-open any archived CRM project directly in the 3D Studio."
+  - *EN:* "For IE344 commercialization, we built a complete B2B SaaS portal backed by SQLite and PBKDF2-SHA256 authentication with strict Role-Based Access Control. Notice our internal project messaging and approval workflow: Sales reps and Engineers cannot self-approve contracts—they submit proposals with notes into the project thread, and only the Admin can review the discussion and click Final Approve or Request Revision, while also managing live USD/TRY rates, $/kWp tiers, and white-label PDF logos."
 
 ### 6:10 – 7:00 | Test Sonuçları, Aktif Startup Süreci & Kapanış *(Slayt 7)*
 - **Konuşma:**

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/admin.css?v=4.3" />
+  <link rel="stylesheet" href="/admin.css?v=4.4" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
 </head>
 <body>
@@ -184,8 +184,9 @@
         <div class="crm-toolbar">
           <div class="status-filters" id="statusFilterGroup">
             <button type="button" class="sf-pill active" data-status="">Tümü</button>
+            <button type="button" class="sf-pill" data-status="pending_approval">Onay Bekleyen <span class="pending-dot hidden" id="pendingApprovalCountBadge">0</span></button>
             <button type="button" class="sf-pill" data-status="draft">Taslak</button>
-            <button type="button" class="sf-pill" data-status="engineering_review">Mühendislik Onayı</button>
+            <button type="button" class="sf-pill" data-status="engineering_review">Mühendislik</button>
             <button type="button" class="sf-pill" data-status="proposal_sent">Teklif Sunuldu</button>
             <button type="button" class="sf-pill" data-status="approved">Onaylandı</button>
             <button type="button" class="sf-pill" data-status="rejected">İptal</button>
@@ -422,7 +423,8 @@
             <option value="draft">Taslak</option>
             <option value="engineering_review">Mühendislik İncelemede</option>
             <option value="proposal_sent">Müşteriye Teklif Sunuldu</option>
-            <option value="approved">Onaylandı / Sözleşme</option>
+            <option value="pending_approval">Admin Onayı Bekliyor</option>
+            <option value="approved">Onaylandı / Sözleşme (Admin)</option>
             <option value="rejected">İptal / Kaybedildi</option>
           </select>
         </div>
@@ -453,8 +455,33 @@
     </form>
   </dialog>
 
+  <!-- PROJECT INTERNAL MESSAGING & ADMIN APPROVAL MODAL -->
+  <dialog id="projectChatDialog" class="p-dialog chat-dialog">
+    <div class="pd-head">
+      <strong id="chatDialogTitle">Proje İçi Mesajlaşma &amp; Admin Onayı</strong>
+      <button type="button" class="pd-close" id="btnCloseChatDialog">✕</button>
+    </div>
+    <div class="chat-proj-banner">
+      <span id="chatProjMeta">—</span>
+      <span class="chat-status-badge" id="chatProjStatusBadge">—</span>
+    </div>
+    <div class="chat-thread-box" id="chatThreadBox"></div>
+    <form id="projectChatForm" class="chat-compose">
+      <textarea id="inpProjectChatMsg" rows="2" placeholder="Ekibe not yazın (Örn: Müşteri %5 indirim talep etti, trafo dahil onaylar mısınız?)..."></textarea>
+      <div class="chat-actions-bar">
+        <div class="row-actions" id="chatDecisionActions">
+          <button type="button" class="act-btn warn-btn" id="btnRequestAdminApproval">⏳ Admin Onayına Gönder</button>
+          <button type="button" class="act-btn approve-btn hidden" id="btnAdminApproveProj">✅ Teklifi Onayla</button>
+          <button type="button" class="act-btn danger hidden" id="btnAdminRequestRevision">↩ Revize İste</button>
+        </div>
+        <button type="submit" class="btn-primary" id="btnSendProjectMsg">Mesaj Gönder →</button>
+      </div>
+    </form>
+  </dialog>
+
   <div class="toast hidden" id="portalToast"></div>
 
-  <script src="/admin.js?v=4.3" defer></script>
+  <script src="/admin.js?v=4.4" defer></script>
+  <script src="/chatbot.js?v=4.4" defer></script>
 </body>
 </html>

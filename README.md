@@ -22,7 +22,8 @@
 3. **3-Surface WebGL & SaaS Frontend (`web/`):**
    - **Corporate Landing Page (`/`):** Architectural hero slider, quick-launch discovery dock, and interactive **3D Exploded-View 550W Solar Panel Anatomy** (`panel3d.js`).
    - **3D Engineering & TKGM Studio (`/studio.html`):** Real-time `Three.js` 3D Digital Twin (sculpted DEM hills, 3D gable roofs, 3D concrete transformer kiosk, inverters, cables & sun-path shadows), Google Hybrid/Esri zoom-22 GIS map, 2D AutoCAD vector canvas, IEC 60617 **Single-Line Diagram (`SLD .svg`)**, and BoM table.
-   - **Corporate B2B Admin & CRM Portal (`/admin.html`):** SQLite + `PBKDF2-HMAC-SHA256` authentication (`agents/auth_db.py`), strict **Admin / Engineer / Sales** RBAC, live `USD/TRY` & `$/kWp` pricing management, project archive (`3D Aç →` deep-link restore), Excel/CSV export, and audit trail.
+   - **Corporate B2B Admin & CRM Portal (`/admin.html`):** SQLite + `PBKDF2-HMAC-SHA256` authentication (`agents/auth_db.py`), strict **Admin / Engineer / Sales** RBAC, **Project Internal Messaging & Admin-Only Final Approval Workflow (`💬 Mesaj & Onay`)**, White-Label PDF logo upload, live `USD/TRY` & `$/kWp` pricing management, project archive (`3D Aç →` deep-link restore), Excel/CSV export, and audit trail.
+   - **Context-Aware AI Engineering & Sales Assistant (`agents/assistant_bot.py`, `web/chatbot.js`):** Floating conversational assistant across all pages that reads the active plant's verified kWp, transformer, PVGIS, and ROI numbers without hallucination (live Gemini/GPT + deterministic offline expert engine).
 
 ---
 
@@ -74,11 +75,13 @@ solar_agent_project/
 │   ├── studio.html / studio.css  # Full-screen 3D Digital Twin, GIS, CAD & SLD workbench
 │   ├── scene3d.js                # Three.js 3D terrain, gable roof, transformer & sun engine
 │   ├── app.js                    # Studio controller, multi-parcel TKGM, SLD SVG & CRM sync
-│   └── admin.html / admin.*      # Corporate Admin, Sales CRM & Engineering RBAC portal
+│   ├── chatbot.js                # Context-aware floating AI engineering & sales assistant
+│   └── admin.html / admin.*      # Corporate Admin, Approval Chat, Sales CRM & RBAC portal
 ├── agents/
 │   ├── state.py                  # Pydantic v2 schemas & LangGraph SolarAgentState
 │   ├── supervisor.py             # LangGraph Supervisor-Worker StateGraph
-│   ├── auth_db.py                # SQLite persistence, PBKDF2 auth, RBAC, settings & CRM
+│   ├── assistant_bot.py          # Context-aware conversational AI assistant (LLM + deterministic)
+│   ├── auth_db.py                # SQLite persistence, PBKDF2 auth, RBAC, approval chat & CRM
 │   ├── parcel_utils.py           # Live TKGM MEGSIS v3.1 client, PDF parser & WGS84 meter proj
 │   ├── terrain_api.py            # Copernicus DEM satellite elevation, slope % & aspect
 │   ├── bill_parser.py            # Vision LLM + deterministic e-Fatura PDF reader
@@ -88,7 +91,7 @@ solar_agent_project/
 ├── assets/                       # Sample industrial bills, TKGM parcels & architecture diagram
 └── tests/
     ├── run_benchmark.py          # 5-scenario multi-agent evaluation suite
-    └── test_saas_paket3.py       # 7-suite RBAC, security, pricing & CRM integration tests
+    └── test_saas_paket3.py       # 8-suite RBAC, approval chat, AI bot & CRM integration tests
 ```
 
 ---

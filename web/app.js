@@ -1086,6 +1086,8 @@
       if (!resp.ok) throw new Error(data.detail || 'Analiz başarısız');
 
       state.lastAnalysis = data;
+      window.__solarAgentContext = data;
+      window.dispatchEvent(new CustomEvent('solaragent:analysis'));
       applyAnalysisResult(data);
       if (switchTo3D) {
         switchStageView('view3d');

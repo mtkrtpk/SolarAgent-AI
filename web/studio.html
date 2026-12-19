@@ -697,8 +697,8 @@
           <select id="svProjStatus" class="ui-select">
             <option value="draft">Taslak</option>
             <option value="engineering_review">Mühendislik İncelemede</option>
-            <option value="proposal_sent" selected>Müşteriye Teklif Sunuldu</option>
-            <option value="approved">Onaylandı / Sözleşme</option>
+            <option value="proposal_sent">Müşteriye Teklif Sunuldu</option>
+            <option value="pending_approval" selected>Admin Onayına Gönder</option>
           </select>
         </div>
       </div>
@@ -727,6 +727,7 @@
   <div class="st-toast hidden" id="studioToast"></div>
 
   <script type="module" src="/scene3d.js?v=4.1"></script>
-  <script src="/app.js?v=4.1" defer></script>
+  <script src="/app.js?v=4.4" defer></script>
+  <script src="/chatbot.js?v=4.4" defer></script>
 </body>
 </html>

@@ -17,6 +17,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from agents.auth_db import (
+    add_project_message,
     authenticate_user,
     create_user,
     delete_project,
@@ -27,6 +28,7 @@ from agents.auth_db import (
     get_user_by_token,
     init_saas_db,
     list_audit_logs,
+    list_project_messages,
     list_projects,
     list_users,
     revoke_token,
@@ -36,6 +38,7 @@ from agents.auth_db import (
     update_project_meta,
     update_user_account,
 )
+from agents.assistant_bot import generate_assistant_reply
 from agents.bill_parser import parse_bill
 from agents.parcel_utils import (
     geocode_turkish_query,
@@ -172,6 +175,18 @@ class ProjectMetaPatchRequest(BaseModel):
     status: Optional[str] = None
     discount_pct: Optional[float] = None
     notes: Optional[str] = None
+
+
+class ProjectMessageCreateRequest(BaseModel):
+    message: str = ""
+    decision: Literal["", "request_approval", "approve", "revision"] = ""
+
+
+class AssistantChatRequest(BaseModel):
+    message: str
+    history: list[dict[str, str]] = Field(default_factory=list)
+    page: str = "studio"
+    project_context: Optional[dict[str, Any]] = None
 
 
 class ParcelLookupRequest(BaseModel):
@@ -534,6 +549,51 @@ def api_delete_project(project_id: int, request: Request) -> dict:
         return {"status": "deleted", "id": project_id}
     except ValueError as exc:
         raise HTTPException(status_code=403, detail=str(exc)) from exc
+
+
+@app.get("/api/projects/{project_id}/messages")
+def api_get_project_messages(project_id: int, request: Request) -> dict:
+    _require_user(request)
+    proj = get_project_by_id(project_id)
+    if not proj:
+        raise HTTPException(status_code=404, detail="Proje bulunamadı.")
+    return {
+        "project": proj,
+        "items": list_project_messages(project_id),
+    }
+
+
+@app.post("/api/projects/{project_id}/messages")
+def api_post_project_message(
+    project_id: int,
+    req: ProjectMessageCreateRequest,
+    request: Request,
+) -> dict:
+    user = _require_user(request)
+    try:
+        return add_project_message(
+            project_id=project_id,
+            message=req.message,
+            actor=user,
+            decision=req.decision,
+        )
+    except ValueError as exc:
+        code = 403 if "Yalnızca Sistem Yöneticisi" in str(exc) else 400
+        raise HTTPException(status_code=code, detail=str(exc)) from exc
+
+
+@app.post("/api/chat")
+def api_assistant_chat(req: AssistantChatRequest) -> dict:
+    """Context-aware SolarAgent AI engineering & sales conversational assistant."""
+    msg = (req.message or "").strip()
+    if not msg:
+        raise HTTPException(status_code=400, detail="Mesaj boş olamaz.")
+    return generate_assistant_reply(
+        message=msg,
+        history=req.history,
+        page=req.page,
+        project_context=req.project_context,
+    )
 
 
 @app.get("/api/geocode")
