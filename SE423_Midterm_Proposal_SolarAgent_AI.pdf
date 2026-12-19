@@ -1,0 +1,242 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Length 10560 >>
+stream
+0.070 0.070 0.070 rg
+BT /F2 13.50 Tf 218.33 797.89 Td (‹SK‹DAR UNIVERSITY) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 10.20 Tf 132.24 782.89 Td (Faculty of Engineering and Natural Sciences - Software Engineering Department) Tj ET
+0.020 0.590 0.410 rg
+BT /F2 11.50 Tf 168.88 767.39 Td (SE423: Introduction to Agentic AI \(2026-2027 Fall\)) Tj ET
+0.976 0.976 0.976 rg
+50.00 705.39 495.28 49.00 re f
+0.86 0.86 0.86 RG 0.7 w
+50.00 705.39 495.28 49.00 re S
+0.070 0.070 0.070 rg
+BT /F2 9.50 Tf 60.00 740.59 Td (Student Name:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.50 Tf 125.18 740.59 Td (Muhammed Taha Karatopak) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.50 Tf 307.64 740.59 Td (Student ID:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.50 Tf 359.36 740.59 Td (230209808) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.50 Tf 60.00 726.79 Td (Instructor:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.50 Tf 108.66 726.79 Td (Dr. Faezeh Rohani) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.50 Tf 307.64 726.79 Td (Submission Date:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.50 Tf 383.02 726.79 Td (November 10, 2026) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.50 Tf 60.00 712.99 Td (Project Track:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.50 Tf 123.94 712.99 Td (Option 2 - Implementation Project \(Agentic AI System\)) Tj ET
+0.020 0.590 0.410 rg
+50.00 688.39 3.0 11.5 re f
+0.060 0.090 0.160 rg
+BT /F2 10.50 Tf 58.00 690.39 Td (1. PROJECT TITLE) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 50.00 676.39 Td (SolarAgent AI:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.80 Tf 118.45 676.39 Td (A Multi-Agent System for Autonomous Utility Bill Parsing and Rooftop Solar Layout Generation) Tj ET
+0.020 0.590 0.410 rg
+50.00 654.89 3.0 11.5 re f
+0.060 0.090 0.160 rg
+BT /F2 10.50 Tf 58.00 656.89 Td (2. A BRIEF DESCRIPTION OF THE PROBLEM YOU AIM TO ADDRESS) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.80 Tf 50.00 642.89 Td (Designing a commercial rooftop solar facility is an engineering workflow that requires combining several separate tasks:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.80 Tf 50.00 630.39 Td (parsing messy visual utility bills, fetching weather and radiation data from external APIs, calculating how many solar panels) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.80 Tf 50.00 617.89 Td (can physically fit on an irregular roof, and producing an exportable CAD drawing.) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.80 Tf 50.00 602.39 Td (Standard rule-based scripts or single-prompt LLM chatbots cannot solve this problem reliably. A single LLM prompt) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.80 Tf 50.00 589.89 Td (frequently hallucinates mathematical calculations, cannot query live meteorological APIs on its own without tool integration,) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.80 Tf 50.00 577.39 Td (and fails to handle geometric constraints on complex polygons.) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.80 Tf 50.00 561.89 Td (To solve this, we need an) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 152.96 561.89 Td (Agentic AI system.) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.80 Tf 236.51 561.89 Td (By dividing the process into smaller, specialized agents that use the) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 505.08 561.89 Td (ReAct) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 50.00 549.39 Td (\(Reasoning and Acting\)) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.80 Tf 153.95 549.39 Td (loop, maintain state, call external calculation tools, and communicate through a central supervisor,) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.80 Tf 50.00 536.89 Td (we can automate this entire engineering pipeline deterministically.) Tj ET
+0.020 0.590 0.410 rg
+50.00 515.39 3.0 11.5 re f
+0.060 0.090 0.160 rg
+BT /F2 10.50 Tf 58.00 517.39 Td (3. YOUR MAIN OBJECTIVES) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 53.50 503.39 Td (ï) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.60 Tf 63.00 503.39 Td (Build a Supervisor-Worker Agent Pipeline:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 247.60 503.39 Td (Implement an orchestrator agent that manages specialized worker agents,) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 63.00 491.19 Td (routes tasks according to document type, and handles error recovery.) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 53.50 476.99 Td (ï) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.60 Tf 63.00 476.99 Td (Develop a Vision-Based Bill Parser:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 214.98 476.99 Td (Create an agent that takes Turkish electricity bill scans \(such as Enerjisa or CK) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 63.00 464.79 Td (Bogazici\) and extracts monthly consumption \(kWh\), day/peak/night rates, and transformer limits into validated JSON) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 63.00 452.59 Td (objects using Pydantic schemas.) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 53.50 438.39 Td (ï) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.60 Tf 63.00 438.39 Td (Integrate Tool Use for External APIs:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 223.83 438.39 Td (Equip agents with function-calling capabilities to query the European Commission) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 63.00 426.19 Td (PVGIS API for real-time solar irradiation and temperature data.) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 53.50 411.99 Td (ï) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.60 Tf 63.00 411.99 Td (Automate Geometry & CAD File Generation:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 257.21 411.99 Td (Build a geometry agent using Python shapely library to pack solar panels) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 63.00 399.79 Td (inside irregular roof polygons \(leaving safety offsets for edges and HVAC obstacles\) and export the layout directly into a) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 63.00 387.59 Td (standard .dxf file for SolidWorks and AutoCAD via ezdxf.) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 53.50 373.39 Td (ï) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.60 Tf 63.00 373.39 Td (Include Human-in-the-Loop Verification:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 239.86 373.39 Td (Allow users to confirm their roof outline on the map so that outdated satellite) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 63.00 361.19 Td (images or recent building changes do not break the calculation pipeline.) Tj ET
+0.020 0.590 0.410 rg
+50.00 340.99 3.0 11.5 re f
+0.060 0.090 0.160 rg
+BT /F2 10.50 Tf 58.00 342.99 Td (4. PROPOSED METHODOLOGY AND TECHNOLOGIES YOU PLAN TO USE) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.80 Tf 50.00 328.99 Td (The software is organized around a modular,) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 229.27 328.99 Td (SOLID-compliant multi-agent architecture:) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 53.50 313.49 Td (ï) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.60 Tf 63.00 313.49 Td (Supervisor Agent \(LangGraph\):) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 200.59 313.49 Td (Serves as the central state machine. It takes the user uploaded bill and location, calls the) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 63.00 301.29 Td (necessary sub-agents in order, and tracks progress.) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 53.50 287.09 Td (ï) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.60 Tf 63.00 287.09 Td (Bill Parser Agent:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 141.53 287.09 Td (Uses a multimodal model \(Gemini Flash or GPT-4o\) with structured outputs to turn scanned bill images) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 63.00 274.89 Td (into clean numerical data.) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 53.50 260.69 Td (ï) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.60 Tf 63.00 260.69 Td (Solar Data Agent:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 141.33 260.69 Td (Uses function calling to send the site latitude and longitude to the PVGIS REST API, pulling annual) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 63.00 248.49 Td (kilowatt-hour potential.) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 53.50 234.29 Td (ï) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.60 Tf 63.00 234.29 Td (Geometry & CAD Agent:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 172.65 234.29 Td (Solves the 2D panel packing problem across the roof polygon, applies a 20% setback/obstacle) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 63.00 222.09 Td (deduction, and writes vector coordinates into a .dxf file.) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 53.50 207.89 Td (ï) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.60 Tf 63.00 207.89 Td (Financial Calculation Agent:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 186.62 207.89 Td (Combines the generation forecast with the billing rates to compute the payback period \(ROI\)) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 63.00 195.69 Td (and annual monetary savings.) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 53.50 181.49 Td (ï) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.60 Tf 63.00 181.49 Td (Tech Stack:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 115.52 181.49 Td (Python 3.11, LangGraph, Pydantic, Shapely, ezdxf, FastAPI, and Streamlit for the user dashboard.) Tj ET
+0.020 0.590 0.410 rg
+50.00 161.29 3.0 11.5 re f
+0.060 0.090 0.160 rg
+BT /F2 10.50 Tf 58.00 163.29 Td (5. EXPECTED OUTCOME) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 53.50 149.29 Td (ï) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.60 Tf 63.00 149.29 Td (Working Multi-Agent Software:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 200.69 149.29 Td (A functional web prototype where an engineer uploads a bill and coordinates, and) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 63.00 137.09 Td (receives a feasibility report, financial metrics, and a downloadable CAD file in under two minutes.) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 53.50 122.89 Td (ï) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.60 Tf 63.00 122.89 Td (System Architecture Diagram:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 194.27 122.89 Td (A detailed block diagram illustrating agent communication paths, state transitions, tool) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 63.00 110.69 Td (interfaces, and error fallbacks.) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 53.50 96.49 Td (ï) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.60 Tf 63.00 96.49 Td (Parsing Accuracy Benchmark:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 194.78 96.49 Td (A test report evaluating the vision agent accuracy across sample Turkish electricity bills) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 63.00 84.29 Td (from different distribution companies.) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 53.50 70.09 Td (ï) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.60 Tf 63.00 70.09 Td (Final Technical Report & Code Repository:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 248.93 70.09 Td (Complete academic documentation covering the multi-agent design,) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 63.00 57.89 Td (prompts, tool definitions, evaluation results, and clean GitHub source code.) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Contents 3 0 R /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> >>
+endobj
+5 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+6 0 obj
+<< /Type /Catalog /Pages 5 0 R >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000114 00000 n 
+0000000212 00000 n 
+0000010825 00000 n 
+0000010967 00000 n 
+0000011024 00000 n 
+trailer
+<< /Size 7 /Root 6 0 R >>
+startxref
+11073
+%%EOF

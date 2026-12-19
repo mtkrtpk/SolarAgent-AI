@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>IE344 Project Proposal - SolarAgent AI</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 20mm 20mm 20mm 20mm;
+    }
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 11pt;
+      line-height: 1.5;
+      color: #111;
+      margin: 40px auto;
+      max-width: 800px;
+      padding: 0 20px;
+    }
+    @media print {
+      body { margin: 0; padding: 0; }
+    }
+    .univ-title {
+      font-size: 14pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+    .dept-title {
+      font-size: 11pt;
+      text-align: center;
+      margin-bottom: 2px;
+    }
+    .course-title {
+      font-size: 12pt;
+      font-weight: bold;
+      text-align: center;
+      color: #0369a1;
+      margin-top: 6px;
+    }
+    .meta-box {
+      background: #fafafa;
+      border: 1px solid #e5e5e5;
+      padding: 10px 14px;
+      margin-top: 15px;
+      margin-bottom: 24px;
+      font-size: 10.5pt;
+    }
+    .meta-box table { width: 100%; border-collapse: collapse; }
+    .meta-box td { padding: 4px 6px; }
+    h2 {
+      font-size: 12pt;
+      font-weight: bold;
+      color: #0f172a;
+      border-left: 4px solid #0284c7;
+      padding-left: 8px;
+      margin-top: 20px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    p, li {
+      text-align: justify;
+      margin-bottom: 8px;
+    }
+    ul {
+      margin-top: 4px;
+      margin-bottom: 12px;
+      padding-left: 24px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="univ-title">Üsküdar University</div>
+  <div class="dept-title">Faculty of Engineering and Natural Sciences — Software Engineering Department</div>
+  <div class="course-title">IE344: Startup Projects in Engineering (2026-2027 Fall)</div>
+
+  <div class="meta-box">
+    <table>
+      <tr>
+        <td style="width: 50%;"><strong>Student Name:</strong> Muhammed Taha Karatopak</td>
+        <td style="width: 50%;"><strong>Student ID:</strong> 230209808</td>
+      </tr>
+      <tr>
+        <td><strong>Instructor:</strong> Dr. Faezeh Rohani</td>
+        <td><strong>Submission Date:</strong> November 10, 2026</td>
+      </tr>
+      <tr>
+        <td colspan="2"><strong>Project Domain:</strong> GreenTech / B2B SaaS in Solar Energy</td>
+      </tr>
+    </table>
+  </div>
+
+  <h2>1. Project Title</h2>
+  <p><strong style="font-size: 12pt;">SolarAgent AI:</strong> Automated Solar Feasibility and Quotation Software for Solar EPC Companies</p>
+
+  <h2>2. A Brief Description of the Problem You Aim to Address</h2>
+  <p>
+    Industrial plants and commercial facilities in Turkey are trying to install rooftop solar panels to cut down high electricity bills. However, when a facility owner reaches out to a solar engineering (EPC) company for an initial feasibility report and price quote, the preparation process takes <strong>3 to 5 business days</strong>.
+  </p>
+  <p>
+    I recently visited a local solar engineering firm and discussed this workflow directly with their team. They explained that their engineers spend hours manually inspecting roofs on satellite tools, placing panels in CAD software (such as SolidWorks or AutoCAD), and calculating 12 months of utility bills by hand in Excel spreadsheets. 
+  </p>
+  <p>
+    The biggest issue is that roughly <strong>60% to 70%</strong> of potential clients who ask for a quote end up deciding not to build the system. This means solar companies spend dozens of expensive engineering hours every week on unclosed leads, which slows down their sales and creates a major bottleneck for their business.
+  </p>
+
+  <h2>3. Your Main Objectives</h2>
+  <ul>
+    <li><strong>Speed Up Preliminary Quotes:</strong> Reduce the time it takes to prepare a rooftop solar proposal and initial layout from 4 days to <strong>under 2 minutes</strong>.</li>
+    <li><strong>Validate with Local Industry:</strong> Work directly with my contact at the local solar engineering firm to test the software on real client data, collect practical feedback, and refine the tool.</li>
+    <li><strong>Develop a Working MVP:</strong> Build a clean, web-based prototype where an installer can upload an electricity bill and enter a roof location to instantly get a calculation and an exportable drawing.</li>
+    <li><strong>Design a Viable B2B SaaS Model:</strong> Create a recurring subscription plan where solar EPC contractors pay a monthly fee (or a per-proposal fee) to use the platform in their daily sales operations.</li>
+  </ul>
+
+  <h2>4. Proposed Methodology and Technologies You Plan to Use</h2>
+  <p>
+    I am approaching this project using lean startup principles combined with modern web tools:
+  </p>
+  <ul>
+    <li><strong>Customer Interviews & Workflow Mapping:</strong> I conducted informal interviews with solar engineers to understand their exact quotation steps and what information they need in a preliminary client proposal.</li>
+    <li><strong>Automated Bill Processing:</strong> The web app will allow users to upload an electricity bill (PDF or image). A vision model will extract the monthly kWh consumption, peak/off-peak unit prices, and transformer limits into clean data.</li>
+    <li><strong>Solar Data & Layout Engine:</strong> The system will fetch real solar radiation data for the given location using the free European Commission PVGIS API. Using Python geometry libraries (Shapely), it will calculate how many panels fit on the roof (leaving safety margins around the edges and obstacles like HVAC units).</li>
+    <li><strong>CAD Integration:</strong> The system will generate a standard <code>.dxf</code> CAD file so engineers can open the panel layout directly in SolidWorks or AutoCAD without drawing it from scratch.</li>
+    <li><strong>Tech Stack:</strong> Python, Streamlit (frontend interface), FastAPI, PVGIS API, Shapely (geometry), ezdxf (CAD export), and ReportLab (PDF proposal generation).</li>
+  </ul>
+
+  <h2>5. Expected Outcome</h2>
+  <ul>
+    <li><strong>A Working Web Prototype (MVP):</strong> A live web application where an operator uploads a bill and gets an instant proposal PDF with estimated savings and payback time.</li>
+    <li><strong>Pilot Feedback:</strong> Practical validation notes from the local solar firm showing how much time the tool saved them during initial client calls.</li>
+    <li><strong>Business Model Canvas (BMC):</strong> A complete startup plan showing customer segments, revenue models, pricing tiers, and acquisition strategy.</li>
+    <li><strong>Live Software Demonstration:</strong> A live demonstration of the working software prototype showcasing automated bill parsing, roof layout calculations, and generated proposal outputs.</li>
+  </ul>
+
+</body>
+</html>

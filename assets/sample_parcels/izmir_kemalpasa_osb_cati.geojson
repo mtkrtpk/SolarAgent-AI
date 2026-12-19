@@ -1,0 +1,28 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "il": "İzmir",
+        "ilce": "Kemalpaşa",
+        "mahalle": "OSB",
+        "ada": "218",
+        "parsel": "4",
+        "nitelik": "Fabrika Binası ve Müştemilatı"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [27.36510, 38.45810],
+            [27.36568, 38.45824],
+            [27.36556, 38.45854],
+            [27.36498, 38.45840],
+            [27.36510, 38.45810]
+          ]
+        ]
+      }
+    }
+  ]
+}

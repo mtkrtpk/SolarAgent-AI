@@ -1,0 +1,28 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "il": "Ankara",
+        "ilce": "Yenimahalle",
+        "mahalle": "İvedik OSB",
+        "ada": "43120",
+        "parsel": "11",
+        "nitelik": "Sanayi Tesisi"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [32.75210, 39.99120],
+            [32.75258, 39.99120],
+            [32.75254, 39.99148],
+            [32.75214, 39.99148],
+            [32.75210, 39.99120]
+          ]
+        ]
+      }
+    }
+  ]
+}

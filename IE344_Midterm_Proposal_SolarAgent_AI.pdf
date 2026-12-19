@@ -1,0 +1,222 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Length 9631 >>
+stream
+0.070 0.070 0.070 rg
+BT /F2 13.50 Tf 218.33 797.89 Td (‹SK‹DAR UNIVERSITY) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 10.20 Tf 132.24 782.89 Td (Faculty of Engineering and Natural Sciences - Software Engineering Department) Tj ET
+0.010 0.410 0.630 rg
+BT /F2 11.50 Tf 157.14 767.39 Td (IE344: Startup Projects in Engineering \(2026-2027 Fall\)) Tj ET
+0.976 0.976 0.976 rg
+50.00 705.39 495.28 49.00 re f
+0.86 0.86 0.86 RG 0.7 w
+50.00 705.39 495.28 49.00 re S
+0.070 0.070 0.070 rg
+BT /F2 9.50 Tf 60.00 740.59 Td (Student Name:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.50 Tf 125.18 740.59 Td (Muhammed Taha Karatopak) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.50 Tf 307.64 740.59 Td (Student ID:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.50 Tf 359.36 740.59 Td (230209808) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.50 Tf 60.00 726.79 Td (Instructor:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.50 Tf 108.66 726.79 Td (Dr. Faezeh Rohani) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.50 Tf 307.64 726.79 Td (Submission Date:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.50 Tf 383.02 726.79 Td (November 10, 2026) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.50 Tf 60.00 712.99 Td (Project Domain:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.50 Tf 131.61 712.99 Td (GreenTech / B2B SaaS in Solar Energy) Tj ET
+0.010 0.410 0.630 rg
+50.00 688.39 3.0 11.5 re f
+0.060 0.090 0.160 rg
+BT /F2 10.50 Tf 58.00 690.39 Td (1. PROJECT TITLE) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 50.00 676.39 Td (SolarAgent AI:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.80 Tf 118.45 676.39 Td (Automated Solar Feasibility and Quotation Software for Solar EPC Companies) Tj ET
+0.010 0.410 0.630 rg
+50.00 654.89 3.0 11.5 re f
+0.060 0.090 0.160 rg
+BT /F2 10.50 Tf 58.00 656.89 Td (2. A BRIEF DESCRIPTION OF THE PROBLEM YOU AIM TO ADDRESS) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.80 Tf 50.00 642.89 Td (Industrial plants and commercial facilities in Turkey are trying to install rooftop solar panels to cut down high electricity) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.80 Tf 50.00 630.39 Td (bills. However, when a facility owner reaches out to a solar engineering \(EPC\) company for an initial feasibility report and) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.80 Tf 50.00 617.89 Td (price quote, the preparation process takes) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 215.88 617.89 Td (3 to 5 business days.) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.80 Tf 50.00 602.39 Td (I recently visited a local solar engineering firm and discussed this workflow directly with their team. They explained that) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.80 Tf 50.00 589.89 Td (their engineers spend hours manually inspecting roofs on satellite tools, placing panels in CAD software \(such as SolidWorks) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.80 Tf 50.00 577.39 Td (or AutoCAD\), and calculating 12 months of utility bills by hand in Excel spreadsheets.) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.80 Tf 50.00 561.89 Td (The biggest issue is that roughly) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 180.28 561.89 Td (60% to 70%) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.80 Tf 236.60 561.89 Td (of potential clients who ask for a quote end up deciding not to build the) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.80 Tf 50.00 549.39 Td (system. This means solar companies spend dozens of expensive engineering hours every week on unclosed leads, which) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.80 Tf 50.00 536.89 Td (slows down their sales and creates a major bottleneck for their business.) Tj ET
+0.010 0.410 0.630 rg
+50.00 515.39 3.0 11.5 re f
+0.060 0.090 0.160 rg
+BT /F2 10.50 Tf 58.00 517.39 Td (3. YOUR MAIN OBJECTIVES) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 53.50 503.39 Td (ï) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.60 Tf 63.00 503.39 Td (Speed Up Preliminary Quotes:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 193.97 503.39 Td (Reduce the time it takes to prepare a rooftop solar proposal and initial layout from 4 days) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 63.00 491.19 Td (to under 2 minutes.) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 53.50 476.99 Td (ï) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.60 Tf 63.00 476.99 Td (Validate with Local Industry:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 189.98 476.99 Td (Work directly with my contact at the local solar engineering firm to test the software on real) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 63.00 464.79 Td (client data, collect practical feedback, and refine the tool.) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 53.50 450.59 Td (ï) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.60 Tf 63.00 450.59 Td (Develop a Working MVP:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 174.89 450.59 Td (Build a clean, web-based prototype where an installer can upload an electricity bill and enter a) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 63.00 438.39 Td (roof location to instantly get a calculation and an exportable drawing.) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 53.50 424.19 Td (ï) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.60 Tf 63.00 424.19 Td (Design a Viable B2B SaaS Model:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 206.92 424.19 Td (Create a recurring subscription plan where solar EPC contractors pay a monthly fee \(or) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 63.00 411.99 Td (a per-proposal fee\) to use the platform in their daily sales operations.) Tj ET
+0.010 0.410 0.630 rg
+50.00 391.79 3.0 11.5 re f
+0.060 0.090 0.160 rg
+BT /F2 10.50 Tf 58.00 393.79 Td (4. PROPOSED METHODOLOGY AND TECHNOLOGIES YOU PLAN TO USE) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.80 Tf 50.00 379.79 Td (I am approaching this project using lean startup principles combined with modern web tools:) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 53.50 364.29 Td (ï) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.60 Tf 63.00 364.29 Td (Customer Interviews & Workflow Mapping:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 252.81 364.29 Td (I conducted informal interviews with solar engineers to understand their) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 63.00 352.09 Td (exact quotation steps and what information they need in a preliminary client proposal.) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 53.50 337.89 Td (ï) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.60 Tf 63.00 337.89 Td (Automated Bill Processing:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 180.10 337.89 Td (The web app will allow users to upload an electricity bill \(PDF or image\). A vision model will) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 63.00 325.69 Td (extract the monthly kWh consumption, peak/off-peak unit prices, and transformer limits into clean data.) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 53.50 311.49 Td (ï) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.60 Tf 63.00 311.49 Td (Solar Data & Layout Engine:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 188.67 311.49 Td (The system will fetch real solar radiation data for the given location using the free European) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 63.00 299.29 Td (Commission PVGIS API. Using Python geometry libraries \(Shapely\), it will calculate how many panels fit on the roof) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 63.00 287.09 Td (\(leaving safety margins around the edges and obstacles like HVAC units\).) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 53.50 272.89 Td (ï) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.60 Tf 63.00 272.89 Td (CAD Integration:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 139.91 272.89 Td (The system will generate a standard .dxf CAD file so engineers can open the panel layout directly in) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 63.00 260.69 Td (SolidWorks or AutoCAD without drawing it from scratch.) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 53.50 246.49 Td (ï) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.60 Tf 63.00 246.49 Td (Tech Stack:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 115.52 246.49 Td (Python, Streamlit \(frontend interface\), FastAPI, PVGIS API, Shapely \(geometry\), ezdxf \(CAD export\), and) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 63.00 234.29 Td (ReportLab \(PDF proposal generation\).) Tj ET
+0.010 0.410 0.630 rg
+50.00 214.09 3.0 11.5 re f
+0.060 0.090 0.160 rg
+BT /F2 10.50 Tf 58.00 216.09 Td (5. EXPECTED OUTCOME) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 53.50 202.09 Td (ï) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.60 Tf 63.00 202.09 Td (A Working Web Prototype \(MVP\):) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 213.22 202.09 Td (A live web application where an operator uploads a bill and gets an instant proposal) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 63.00 189.89 Td (PDF with estimated savings and payback time.) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 53.50 175.69 Td (ï) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.60 Tf 63.00 175.69 Td (Pilot Feedback:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 131.45 175.69 Td (Practical validation notes from the local solar firm showing how much time the tool saved them during) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 63.00 163.49 Td (initial client calls.) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 53.50 149.29 Td (ï) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.60 Tf 63.00 149.29 Td (Business Model Canvas \(BMC\):) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 199.18 149.29 Td (A complete startup plan showing customer segments, revenue models, pricing tiers, and) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 63.00 137.09 Td (acquisition strategy.) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.80 Tf 53.50 122.89 Td (ï) Tj ET
+0.070 0.070 0.070 rg
+BT /F2 9.60 Tf 63.00 122.89 Td (Live Software Demonstration:) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 192.54 122.89 Td (A live demonstration of the working software prototype showcasing automated bill) Tj ET
+0.070 0.070 0.070 rg
+BT /F1 9.60 Tf 63.00 110.69 Td (parsing, roof layout calculations, and generated proposal outputs.) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Contents 3 0 R /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> >>
+endobj
+5 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+6 0 obj
+<< /Type /Catalog /Pages 5 0 R >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000114 00000 n 
+0000000212 00000 n 
+0000009895 00000 n 
+0000010037 00000 n 
+0000010094 00000 n 
+trailer
+<< /Size 7 /Root 6 0 R >>
+startxref
+10143
+%%EOF

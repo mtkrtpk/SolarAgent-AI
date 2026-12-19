@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SE423 Project Proposal - SolarAgent AI</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 20mm 20mm 20mm 20mm;
+    }
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 11pt;
+      line-height: 1.5;
+      color: #111;
+      margin: 40px auto;
+      max-width: 800px;
+      padding: 0 20px;
+    }
+    @media print {
+      body { margin: 0; padding: 0; }
+    }
+    .univ-title {
+      font-size: 14pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+    .dept-title {
+      font-size: 11pt;
+      text-align: center;
+      margin-bottom: 2px;
+    }
+    .course-title {
+      font-size: 12pt;
+      font-weight: bold;
+      text-align: center;
+      color: #059669;
+      margin-top: 6px;
+    }
+    .meta-box {
+      background: #fafafa;
+      border: 1px solid #e5e5e5;
+      padding: 10px 14px;
+      margin-top: 15px;
+      margin-bottom: 24px;
+      font-size: 10.5pt;
+    }
+    .meta-box table { width: 100%; border-collapse: collapse; }
+    .meta-box td { padding: 4px 6px; }
+    h2 {
+      font-size: 12pt;
+      font-weight: bold;
+      color: #0f172a;
+      border-left: 4px solid #059669;
+      padding-left: 8px;
+      margin-top: 20px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    p, li {
+      text-align: justify;
+      margin-bottom: 8px;
+    }
+    ul {
+      margin-top: 4px;
+      margin-bottom: 12px;
+      padding-left: 24px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="univ-title">Üsküdar University</div>
+  <div class="dept-title">Faculty of Engineering and Natural Sciences — Software Engineering Department</div>
+  <div class="course-title">SE423: Introduction to Agentic AI (2026-2027 Fall)</div>
+
+  <div class="meta-box">
+    <table>
+      <tr>
+        <td style="width: 50%;"><strong>Student Name:</strong> Muhammed Taha Karatopak</td>
+        <td style="width: 50%;"><strong>Student ID:</strong> 230209808</td>
+      </tr>
+      <tr>
+        <td><strong>Instructor:</strong> Dr. Faezeh Rohani</td>
+        <td><strong>Submission Date:</strong> November 10, 2026</td>
+      </tr>
+      <tr>
+        <td colspan="2"><strong>Project Track:</strong> Option 2 — Implementation Project (Agentic AI System)</td>
+      </tr>
+    </table>
+  </div>
+
+  <h2>1. Project Title</h2>
+  <p><strong style="font-size: 12pt;">SolarAgent AI:</strong> A Multi-Agent System for Autonomous Utility Bill Parsing and Rooftop Solar Layout Generation</p>
+
+  <h2>2. A Brief Description of the Problem You Aim to Address</h2>
+  <p>
+    Designing a commercial rooftop solar facility is an engineering workflow that requires combining several separate tasks: parsing messy visual utility bills, fetching weather and radiation data from external APIs, calculating how many solar panels can physically fit on an irregular roof, and producing an exportable CAD drawing.
+  </p>
+  <p>
+    Standard rule-based scripts or single-prompt LLM chatbots cannot solve this problem reliably. A single LLM prompt frequently hallucinates mathematical calculations, cannot query live meteorological APIs on its own without tool integration, and fails to handle geometric constraints on complex polygons.
+  </p>
+  <p>
+    To solve this, we need an <strong>Agentic AI system</strong>. By dividing the process into smaller, specialized agents that use the <strong>ReAct (Reasoning and Acting)</strong> loop, maintain state, call external calculation tools, and communicate through a central supervisor, we can automate this entire engineering pipeline deterministically.
+  </p>
+
+  <h2>3. Your Main Objectives</h2>
+  <ul>
+    <li><strong>Build a Supervisor-Worker Agent Pipeline:</strong> Implement an orchestrator agent that manages specialized worker agents, routes tasks according to document type, and handles error recovery.</li>
+    <li><strong>Develop a Vision-Based Bill Parser:</strong> Create an agent that takes Turkish electricity bill scans (such as Enerjisa or CK Boğaziçi) and extracts monthly consumption (kWh), day/peak/night rates, and transformer limits into validated JSON objects using Pydantic schemas.</li>
+    <li><strong>Integrate Tool Use for External APIs:</strong> Equip agents with function-calling capabilities to query the European Commission PVGIS API for real-time solar irradiation and temperature data.</li>
+    <li><strong>Automate Geometry & CAD File Generation:</strong> Build a geometry agent using Python's <code>shapely</code> library to pack solar panels inside irregular roof polygons (leaving safety offsets for edges and HVAC obstacles) and export the layout directly into a standard <code>.dxf</code> file for SolidWorks and AutoCAD via <code>ezdxf</code>.</li>
+    <li><strong>Include Human-in-the-Loop Verification:</strong> Allow users to confirm their roof outline on the map so that outdated satellite images or recent building changes do not break the calculation pipeline.</li>
+  </ul>
+
+  <h2>4. Proposed Methodology and Technologies You Plan to Use</h2>
+  <p>
+    The software is organized around a modular, <strong>SOLID-compliant multi-agent architecture</strong>:
+  </p>
+  <ul>
+    <li><strong>Supervisor Agent (LangGraph):</strong> Serves as the central state machine. It takes the user's uploaded bill and location, calls the necessary sub-agents in order, and tracks progress.</li>
+    <li><strong>Bill Parser Agent:</strong> Uses a multimodal model (Gemini Flash or GPT-4o) with structured outputs to turn scanned bill images into clean numerical data.</li>
+    <li><strong>Solar Data Agent:</strong> Uses function calling to send the site's latitude and longitude to the PVGIS REST API, pulling annual kilowatt-hour potential.</li>
+    <li><strong>Geometry & CAD Agent:</strong> Solves the 2D panel packing problem across the roof polygon, applies a 20% setback/obstacle deduction, and writes vector coordinates into a <code>.dxf</code> file.</li>
+    <li><strong>Financial Calculation Agent:</strong> Combines the generation forecast with the billing rates to compute the payback period (ROI) and annual monetary savings.</li>
+    <li><strong>Tech Stack:</strong> Python 3.11, LangGraph, Pydantic, Shapely, ezdxf, FastAPI, and Streamlit for the user dashboard.</li>
+  </ul>
+
+  <h2>5. Expected Outcome</h2>
+  <ul>
+    <li><strong>Working Multi-Agent Software:</strong> A functional web prototype where an engineer uploads a bill and coordinates, and receives a feasibility report, financial metrics, and a downloadable CAD file in under two minutes.</li>
+    <li><strong>System Architecture Diagram:</strong> A detailed block diagram illustrating agent communication paths, state transitions, tool interfaces, and error fallbacks.</li>
+    <li><strong>Parsing Accuracy Benchmark:</strong> A test report evaluating the vision agent's accuracy across sample Turkish electricity bills from different distribution companies.</li>
+    <li><strong>Final Technical Report & Code Repository:</strong> Complete academic documentation covering the multi-agent design, prompts, tool definitions, evaluation results, and clean GitHub source code.</li>
+  </ul>
+
+</body>
+</html>

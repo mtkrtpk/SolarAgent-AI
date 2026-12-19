@@ -1,0 +1,28 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "il": "Konya",
+        "ilce": "Karatay",
+        "mahalle": "İsmil",
+        "ada": "142",
+        "parsel": "8",
+        "nitelik": "Marjinal Tarım Arazisi (Tarla)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [32.68400, 37.79200],
+            [32.68515, 37.79200],
+            [32.68522, 37.79272],
+            [32.68410, 37.79278],
+            [32.68400, 37.79200]
+          ]
+        ]
+      }
+    }
+  ]
+}

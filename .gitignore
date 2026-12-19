@@ -1,0 +1,18 @@
+# Python & Virtual Environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Secrets & Local Config
+.env
+.env.local
+
+# Generated Runtime Outputs
+outputs/
+
+# macOS & Editor Files
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SolarAgent AI — Endüstriyel Çatı &amp; Arazi GES Mühendislik Platformu</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/landing.css" />
+
+  <!-- Three.js ES Module Import Map for 3D Exploded Solar Panel Anatomy -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Corporate Sticky Navbar (Transparent over Hero -> Crisp White on Scroll) -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="/" class="brand-logo">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </span>
+        <span class="brand-text">SolarAgent <strong>AI</strong></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Ana Menü">
+        <a href="#cozumler">Çözümlerimiz</a>
+        <a href="#panel-anatomisi">3D Panel Anatomisi</a>
+        <a href="#teknoloji">Çoklu Ajan</a>
+        <a href="#projeler">Örnek Projeler</a>
+      </nav>
+
+      <div class="nav-cta">
+        <a href="/admin.html" class="nav-link-btn">Yönetim &amp; CRM</a>
+        <a href="/studio.html?mode=land_parcel" class="nav-link-btn">TKGM Parsel Sorgula</a>
+        <a href="/studio.html" class="btn-solar">
+          3D Keşif Stüdyosu
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- FULL-BLEED 100VH CINEMATIC HERO SLIDER (CW Enerji & Aurora Solar Inspired) -->
+  <section class="hero-slider" aria-label="Öne Çıkan GES Çözümleri">
+    <!-- Slide 1: Industrial Rooftop -->
+    <div class="hero-slide active" data-slide="0">
+      <img src="/img/hero-solar-aerial.jpg" alt="Endüstriyel Fabrika Çatı Güneş Enerjisi Santrali" class="slide-bg" />
+      <div class="slide-scrim"></div>
+      <div class="container slide-content">
+        <span class="slide-kicker">ENDÜSTRİYEL ÇATI &amp; FABRİKA GES PLATFORMU</span>
+        <h1>Güneşin Gücünü Mühendislik Hassasiyetiyle Tasarlayın.</h1>
+        <p>
+          Normalde 4–5 iş günü süren çatı keşfi, AutoCAD panel yerleşimi ve amortisman analizini
+          yapay zeka ajanlarıyla saniyeler içinde tamamlayın.
+        </p>
+        <div class="slide-actions">
+          <a href="/studio.html?mode=rooftop" class="btn-solar btn-xl">
+            3D Çatı Keşfini Başlat
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#cozumler" class="btn-ghost btn-xl">Çözümleri Keşfet</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2: Utility Land / TKGM Parcel -->
+    <div class="hero-slide" data-slide="1">
+      <img src="/img/hero-land-drone.jpg" alt="Geniş Ölçekli Arazi Güneş Enerjisi Santrali" class="slide-bg" />
+      <div class="slide-scrim"></div>
+      <div class="container slide-content">
+        <span class="slide-kicker">81 İL CANLI TKGM TAPU KADASTRO ENTEGRASYONU</span>
+        <h1>Ada ve Parselden Saniyeler İçinde Arazi GES Projesi.</h1>
+        <p>
+          İl, ilçe, ada ve parsel girin ya da TKGM PDF raporunu sürükleyin; gerçek yamuk tapu sınırına
+          5m çekme mesafesi ve kış gölgeleme hesabıyla 3D güneş tarlanızı kurun.
+        </p>
+        <div class="slide-actions">
+          <a href="/studio.html?mode=land_parcel" class="btn-solar btn-xl">
+            Canlı TKGM ile Parsel Sorgula
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="/studio.html?demo=konya_real_tkgm_irregular" class="btn-ghost btn-xl">24.5 Dönüm Canlı Örneği Aç</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3: SolidWorks CAD & Executive Quotation -->
+    <div class="hero-slide" data-slide="2">
+      <img src="/img/hero-cad-engineer.jpg" alt="Modern Güneş Enerjisi Mühendislik Merkezi" class="slide-bg" />
+      <div class="slide-scrim"></div>
+      <div class="container slide-content">
+        <span class="slide-kicker">OTONOM SOLIDWORKS / AUTOCAD (.DXF) &amp; YATIRIMCI TEKLİFİ</span>
+        <h1>Mühendise Hazır .DXF Çizimi, Müşteriye Hazır PDF Teklifi.</h1>
+        <p>
+          Avrupa Komisyonu PVGIS uydu ışınımı, bölgesel sıcaklık kaybı, ticari inverter boyutlandırması
+          ve 25 yıllık nakit akışı tek tıkla elinizde.
+        </p>
+        <div class="slide-actions">
+          <a href="/studio.html?demo=izmir_angled_rooftop" class="btn-solar btn-xl">
+            Mühendislik Stüdyosunu Aç
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#teknoloji" class="btn-ghost btn-xl">Ajan Mimarisini İncele</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slider Controls -->
+    <div class="container slider-controls">
+      <div class="slide-dots" id="slideDots" role="tablist" aria-label="Slayt Seçimi">
+        <button type="button" class="s-dot active" data-target="0"><span>01</span> Çatı GES</button>
+        <button type="button" class="s-dot" data-target="1"><span>02</span> Arazi &amp; TKGM</button>
+        <button type="button" class="s-dot" data-target="2"><span>03</span> CAD &amp; Teklif</button>
+      </div>
+      <div class="slide-arrows">
+        <button type="button" class="arr-btn" id="btnPrevSlide" aria-label="Önceki Slayt">←</button>
+        <button type="button" class="arr-btn" id="btnNextSlide" aria-label="Sonraki Slayt">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- OVERLAPPING FLOATING QUICK-DISCOVERY SIMULATOR DOCK -->
+  <section class="quick-dock-wrap" aria-label="Anında Keşif Başlatıcı">
+    <div class="container">
+      <form class="quick-dock" id="quickLaunchForm">
+        <div class="qd-field">
+          <label for="qdMode">Kurulum Tipi</label>
+          <select id="qdMode">
+            <option value="rooftop">Çatı Üstü GES (Fabrika / Depo)</option>
+            <option value="land_parcel">Arazi / Parsel GES (TKGM Tarla-Arsa)</option>
+          </select>
+        </div>
+
+        <div class="qd-divider"></div>
+
+        <div class="qd-field grow">
+          <label for="qdLocation">Şehir, OSB veya Adres</label>
+          <input type="text" id="qdLocation" placeholder="Örn: Konya OSB, Kemalpaşa İzmir, Antalya..." />
+        </div>
+
+        <div class="qd-divider"></div>
+
+        <div class="qd-field">
+          <label for="qdKwh">Aylık Tüketim (kWh)</label>
+          <input type="number" id="qdKwh" value="22000" min="500" step="500" />
+        </div>
+
+        <button type="submit" class="btn-solar btn-dock">
+          Anında 3D Keşif Başlat →
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- TRUST & PERFORMANCE METRICS BAND -->
+  <section class="metrics-band">
+    <div class="container metrics-grid">
+      <div class="metric-item reveal">
+        <div class="m-num">1.2 <span>sn</span></div>
+        <div class="m-title">Uçtan Uca Analiz Hızı</div>
+        <p>3–5 iş günü süren geleneksel mühendislik keşfini saniyelere indirir.</p>
+      </div>
+      <div class="metric-item reveal">
+        <div class="m-num">81 <span>İl</span></div>
+        <div class="m-title">Canlı TKGM Parsel Sorgu</div>
+        <p>İl, ilçe, ada ve parselden gerçek yamuk tapu sınırlarını anında çeker.</p>
+      </div>
+      <div class="metric-item reveal">
+        <div class="m-num">PVGIS <span>5.2</span></div>
+        <div class="m-title">Avrupa Uydu İklim Verisi</div>
+        <p>Her enlem için gerçek güneş geliş açısı, ışınım ve ısıl panel kaybı.</p>
+      </div>
+      <div class="metric-item reveal">
+        <div class="m-num">1:1 <span>DXF</span></div>
+        <div class="m-title">Deterministik CAD Çıktısı</div>
+        <p>Sıfır halüsinasyon: Shapely &amp; ezdxf ile doğrudan SolidWorks uyumlu.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTIONS SECTION (CW Enerji Editorial Visual Grid) -->
+  <section class="solutions-section" id="cozumler">
+    <div class="container">
+      <div class="sec-header reveal">
+        <span class="sec-kicker">ÇÖZÜMLERİMİZ</span>
+        <h2>Her Ölçekte Güneş Santrali İçin Tek Mühendislik Platformu</h2>
+        <p>İster fabrika çatısı ister marjinal tarım arazisi olsun; ilgili çözümü seçin, doğrudan 3D Mühendislik Stüdyosunda çalışmaya başlayın.</p>
+      </div>
+
+      <div class="solutions-grid">
+        <article class="sol-card reveal">
+          <div class="sol-img-wrap">
+            <img src="/img/card-rooftop-ges.jpg" alt="Endüstriyel Çatı GES" />
+            <span class="sol-pill">ÇATI ÜSTÜ GES</span>
+          </div>
+          <div class="sol-content">
+            <h3>Endüstriyel Fabrika &amp; Depo Çatıları</h3>
+            <p>Uydu fotoğrafı üzerinde çatınızı ve baca/klima engellerini işaretleyin. Algoritma panelleri çatının uzun kenarına paralel döndürerek maksimum kWp yerleşimini hesaplar.</p>
+            <ul class="sol-bullets">
+              <li>Düz, Beşik (Üçgen) &amp; Tek Eğimli 3D çatı modelleme</li>
+              <li>Otomatik baca / aydınlatma engeli kaçışı &amp; kenar güvenliği</li>
+              <li>550W – 700W N-Type / Bifacial panel &amp; özel ölçü desteği</li>
+            </ul>
+            <a href="/studio.html?mode=rooftop" class="sol-link">Çatı GES Stüdyosunu Aç →</a>
+          </div>
+        </article>
+
+        <article class="sol-card reveal">
+          <div class="sol-img-wrap">
+            <img src="/img/card-land-ges.jpg" alt="Arazi ve Parsel GES" />
+            <span class="sol-pill emerald">ARAZİ / PARSEL GES</span>
+          </div>
+          <div class="sol-content">
+            <h3>TKGM Parsel Destekli Güneş Tarlaları</h3>
+            <p>Doğrudan İl / İlçe / Mahalle / Ada / Parsel seçin veya TKGM PDF raporunu bırakın. Gerçek yamuk tapu sınırları, m² ve dönüm bilgisi otomatik olarak haritaya oturur.</p>
+            <ul class="sol-bullets">
+              <li>Yan yana çoklu parsel birleştirme (Tevhid) &amp; tek tık TKGM</li>
+              <li>Gerçek 3D uydu topoğrafya (DEM), % eğim &amp; yamaç yönü</li>
+              <li>Optimum 2P / 1P / 2L masa, sıra arası &amp; kış gölgeleme hesabı</li>
+            </ul>
+            <a href="/studio.html?mode=land_parcel" class="sol-link">Arazi &amp; TKGM Stüdyosunu Aç →</a>
+          </div>
+        </article>
+
+        <article class="sol-card reveal">
+          <div class="sol-img-wrap">
+            <img src="/img/hero-cad-engineer.jpg" alt="AutoCAD SolidWorks ve Müşteri Teklifi" />
+            <span class="sol-pill navy">CAD &amp; FİNANS OTOMASYONU</span>
+          </div>
+          <div class="sol-content">
+            <h3>3D Dijital İkiz, SolidWorks .DXF &amp; PDF</h3>
+            <p>Müşterinize 360° dönebilen 3D güneş-gölge simülasyonunu canlı izletin; aynı saniyede teknik ekibiniz için katmanlı .dxf çizimini ve markalı teklif PDF'ini indirin.</p>
+            <ul class="sol-bullets">
+              <li>3D + 2D + DXF'de Trafo Köşkü, İnvertör &amp; AC Kablo yerleşimi</li>
+              <li>Otomatik Tek Hat Şeması (SLD .svg) &amp; Malzeme Listesi (BoM)</li>
+              <li>Ölçek bazlı $/kWp, 25 yıllık nakit akışı &amp; markalı PDF teklif</li>
+            </ul>
+            <a href="/studio.html?demo=izmir_angled_rooftop" class="sol-link">Canlı 3D Demoyu İncele →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE 3D EXPLODED SOLAR PANEL ANATOMY (Apple / Tesla Energy Style) -->
+  <section class="panel-anatomy-section" id="panel-anatomisi">
+    <div class="container">
+      <div class="sec-header reveal">
+        <span class="sec-kicker">İNTERAKTİF 3D DONANIM İNCELEME</span>
+        <h2>550W Monokristal Panelin 7 Katmanını 3D Olarak Ayırın ve İnceleyin</h2>
+        <p>
+          Fare tekerleğiyle <strong>yakınlaştırdıkça panel katmanları otomatik ayrılır</strong>;
+          sol tıkla 360° döndürüp temperli solar camdan 144 Half-Cut silikon hücrelere kadar her parçayı inceleyebilirsiniz.
+        </p>
+      </div>
+
+      <div class="anatomy-grid reveal">
+        <!-- Left: Live Three.js 3D Exploded Panel Canvas -->
+        <div class="anatomy-viewport">
+          <div id="panelExplodeCanvas" class="anatomy-canvas-host"></div>
+
+          <div class="an-hud-top">
+            <span class="an-badge">550Wp HALF-CUT N-TYPE • 3D PATLATILMIŞ GÖRÜNÜM</span>
+            <span class="an-tip">Tekerlek: Yakınlaştır = Katmanları Ayır &nbsp;•&nbsp; Sol Tık: 360° Döndür</span>
+          </div>
+
+          <div class="an-hud-bar">
+            <button type="button" class="an-btn active" id="btnZoomLinkMode" title="Yakınlaştırdıkça otomatik ayır">Yakınlaştır = Ayır</button>
+            <button type="button" class="an-btn gold" id="btnToggleExplode">Katmanları Ayır / Birleştir</button>
+            <input type="range" id="explodeSlider" min="0" max="100" value="45" aria-label="Katman Ayrılma Yüzdesi" />
+            <span class="an-pct" id="explodePctBadge">%0 Ayrık</span>
+          </div>
+        </div>
+
+        <!-- Right: 7 Interactive Layer Selector Cards + Technical Spec -->
+        <div class="anatomy-inspector">
+          <div class="spec-highlight-box">
+            <span class="spec-eyebrow">SEÇİLİ KATMAN MÜHENDİSLİK DETAYI</span>
+            <h4 id="layerSpecTitle">4. 144 Half-Cut Monokristal Hücreler</h4>
+            <div class="spec-thick" id="layerSpecThick">0.18 mm • %21.8 Verimlilik (N-Type)</div>
+            <p id="layerSpecDesc">
+              Katmanlardan herhangi birine tıklayın; ilgili parça 3D modelde altın ışıkla vurgulanır ve teknik rolü burada açılır.
+            </p>
+          </div>
+
+          <div class="layers-list" id="panelLayersList">
+            <!-- Populated dynamically by panel3d.js -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MULTI-AGENT ARCHITECTURE & COMPARISON BAND (Deep Corporate Navy) -->
+  <section class="tech-section" id="teknoloji">
+    <div class="container">
+      <div class="sec-header light reveal">
+        <span class="sec-kicker">HİBRİT YAPAY ZEKA &amp; MÜHENDİSLİK MİMARİSİ</span>
+        <h2>5 Uzman Ajan Birlikte Çalışır, Sıfır Matematiksel Hata Üretir</h2>
+        <p>LLM sadece fatura okuma ve yönetici özeti için kullanılır; geometri, uydu ışınımı, CAD çizimi ve finans %100 deterministik Python mühendislik koduyla çalışır.</p>
+      </div>
+
+      <div class="agent-flow-grid reveal">
+        <div class="af-card">
+          <span class="af-num">01</span>
+          <h4>BillParser Ajanı</h4>
+          <p>Multimodal Vision LLM &amp; e-Fatura PDF motoru ile kWh tüketimini ve birim fiyatı çıkarır.</p>
+        </div>
+        <div class="af-card">
+          <span class="af-num">02</span>
+          <h4>SolarAPI Ajanı</h4>
+          <p>Avrupa PVGIS v5.2 uydusundan ışınım, sıcaklık kaybı ve astronomik güneş açılarını çeker.</p>
+        </div>
+        <div class="af-card">
+          <span class="af-num">03</span>
+          <h4>GeometryCAD Ajanı</h4>
+          <p>Shapely + ezdxf ile yamuk çatı/parsel yerleşimini, inverterleri ve .dxf dosyasını üretir.</p>
+        </div>
+        <div class="af-card">
+          <span class="af-num">04</span>
+          <h4>Financial Ajanı</h4>
+          <p>CAPEX, yıllık tasarruf, amortisman ve vektörel 2D çizimli kurumsal teklif PDF'ini yazar.</p>
+        </div>
+        <div class="af-card">
+          <span class="af-num">05</span>
+          <h4>LangGraph Supervisor</h4>
+          <p>Tüm ajanları deterministik akışta yönetir, çevrimdışı koruma ve yönetici özeti sunar.</p>
+        </div>
+      </div>
+
+      <!-- Comparison Strip -->
+      <div class="compare-grid reveal" id="karsilastirma">
+        <div class="cmp-card old">
+          <div class="cmp-tag">GELENEKSEL EPC SÜRECİ</div>
+          <h3>3 – 5 İş Günü Manuel Mühendislik</h3>
+          <ul>
+            <li>✕ Elektrik faturalarını elle Excel'e geçirme</li>
+            <li>✕ AutoCAD / SolidWorks'te yüzlerce paneli tek tek dizme</li>
+            <li>✕ Her parsel için manuel gölgeleme ve çekme hesabı</li>
+            <li>✕ Teklif isteyen müşterilerin %70'i vazgeçince boşa giden mesai</li>
+          </ul>
+        </div>
+        <div class="cmp-card new">
+          <div class="cmp-tag">SOLARAGENT AI PLATFORMU</div>
+          <h3>2 Dakikada 3D Tasarım, .DXF ve Teklif</h3>
+          <ul>
+            <li>✓ Fatura veya TKGM Parsel PDF sürükle-bırak ile anında okuma</li>
+            <li>✓ 25.000 panele kadar (13+ MWp) çoklu parsel &amp; 3D eğimli arazi dizimi</li>
+            <li>✓ 3D Trafo Köşkü, İnvertör, Tek Hat Şeması (SLD) ve BoM otomasyonu</li>
+            <li>✓ Tek tıkla AutoCAD (.dxf), Tek Hat (.svg) ve Markalı Teklif (.pdf)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE REFERENCE PROJECTS (Click to Open in 3D Studio!) -->
+  <section class="projects-section" id="projeler">
+    <div class="container">
+      <div class="sec-header reveal">
+        <span class="sec-kicker">CANLI REFERANS SENARYOLARI</span>
+        <h2>Hazır Endüstriyel Projeleri 3D Stüdyoda Anında İnceleyin</h2>
+        <p>Herhangi bir karta tıkladığınızda proje doğrudan 3D Dijital İkiz ve AutoCAD stüdyosunda açılır.</p>
+      </div>
+
+      <div class="projects-grid">
+        <a href="/studio.html?demo=konya_rooftop" class="proj-card reveal">
+          <div class="proj-top">
+            <span class="proj-badge">ÇATI GES • BACA ENGELLİ</span>
+            <span class="proj-kwp">156.8 kWp</span>
+          </div>
+          <h3>Konya OSB — Anadolu Tekstil Fabrikası</h3>
+          <p>285 adet 550Wp panel • 130 kW AC İnverter • 3.80 Yıl Amortisman • Canlı PVGIS</p>
+          <span class="proj-cta">3D Stüdyoda Aç →</span>
+        </a>
+
+        <a href="/studio.html?demo=konya_real_tkgm_irregular" class="proj-card featured reveal">
+          <div class="proj-top">
+            <span class="proj-badge emerald">RESMİ TKGM YAMUK PARSEL</span>
+            <span class="proj-kwp">1,997 kWp</span>
+          </div>
+          <h3>Konya Karatay — Ada 19410 / Parsel 10 (24.5 Dönüm)</h3>
+          <p>16 köşeli gerçek kadastro sınırı • 3.328 adet 600Wp panel • 2P Güney masa dizilimi</p>
+          <span class="proj-cta">3D Stüdyoda Aç →</span>
+        </a>
+
+        <a href="/studio.html?demo=izmir_angled_rooftop" class="proj-card reveal">
+          <div class="proj-top">
+            <span class="proj-badge">AÇILI ÇATI • 17° HİZALAMA</span>
+            <span class="proj-kwp">220.0 kWp</span>
+          </div>
+          <h3>İzmir Kemalpaşa — Ege Lojistik Deposu</h3>
+          <p>400 adet 550Wp panel • Çatı kenarına 17.07° paralel rotasyon • 3.86 Yıl Amortisman</p>
+          <span class="proj-cta">3D Stüdyoda Aç →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CALL TO ACTION BANNER -->
+  <section class="cta-banner">
+    <div class="container cta-box reveal">
+      <div>
+        <h2>Kendi Çatınız veya Arsanız İçin Hemen Başlayın</h2>
+        <p>Kayıt veya kurulum gerekmez — 3D Mühendislik Stüdyosu şu an kullanıma hazır.</p>
+      </div>
+      <a href="/studio.html" class="btn-solar btn-xl">
+        3D Mühendislik Stüdyosuna Git →
+      </a>
+    </div>
+  </section>
+
+  <!-- CORPORATE FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand-logo footer-brand">
+          <span class="brand-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
+          </span>
+          <span class="brand-text">SolarAgent <strong>AI</strong></span>
+        </div>
+        <p class="footer-desc">
+          GES EPC mühendislik firmaları için çoklu ajan destekli 3D tasarım, canlı TKGM parsel analizi,
+          SolidWorks/AutoCAD (.dxf) ve müşteri teklif otomasyon platformu.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Platform</h5>
+        <a href="/studio.html?mode=rooftop">Çatı GES Stüdyosu</a>
+        <a href="/studio.html?mode=land_parcel">Arazi &amp; TKGM Parsel</a>
+        <a href="/admin.html">Yönetim &amp; Teklif CRM Paneli</a>
+      </div>
+
+      <div class="footer-col">
+        <h5>Altyapı</h5>
+        <span>LangGraph Multi-Agent</span>
+        <span>EU JRC PVGIS v5.2 &amp; Copernicus DEM</span>
+        <span>TKGM MEGSİS v3.1 &amp; AutoCAD DXF</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 SolarAgent AI — Muhammed Taha Karatopak. Tüm hakları saklıdır.</span>
+      <div class="footer-legal">
+        <button type="button" class="legal-link" data-legal="kvkk">KVKK Aydınlatma</button>
+        <span>•</span>
+        <button type="button" class="legal-link" data-legal="terms">Kullanım Koşulları</button>
+        <span>•</span>
+        <button type="button" class="legal-link" data-legal="cookies">Çerez Politikası</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Corporate Legal Notice Modal (<dialog>) -->
+  <dialog id="legalDialog" closedby="any" class="legal-dialog">
+    <div class="ld-head">
+      <strong id="legalDialogTitle">KVKK Aydınlatma Metni</strong>
+      <button type="button" class="ld-close" id="btnCloseLegal">✕</button>
+    </div>
+    <div class="ld-body" id="legalDialogBody"></div>
+  </dialog>
+
+  <script type="module" src="/panel3d.js"></script>
+  <script src="/landing.js?v=3.10" defer></script>
+</body>
+</html>

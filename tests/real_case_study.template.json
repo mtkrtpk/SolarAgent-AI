@@ -1,0 +1,16 @@
+{
+  "_comment": "Yarın gerçek GES projesinden alacağın verileri buraya girdiğimizde benchmark otomatik gerçek saha doğrulaması da üretecek.",
+  "project_name": "Örnek Gerçek Kurulmuş GES Tesisi",
+  "city": "Konya",
+  "installation_type": "rooftop",
+  "latitude": 37.8746,
+  "longitude": 32.4932,
+  "tilt_deg": 15.0,
+  "panel_watt_p": 550,
+  "monthly_kwh": 22000,
+  "unit_price_tl": 4.20,
+  "actual_installed_kwp": 150.0,
+  "actual_panel_count": 272,
+  "actual_annual_production_kwh": 230000,
+  "actual_capex_usd": 105000
+}

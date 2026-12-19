@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SolarAgent Studio — 3D Dijital İkiz, Canlı TKGM &amp; AutoCAD Stüdyosu</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet Satellite GIS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+
+  <!-- Three.js ES Module Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="/studio.css?v=4.0" />
+</head>
+<body>
+  <!-- TOP CORPORATE APPLICATION BAR -->
+  <header class="studio-topbar">
+    <div class="st-left">
+      <a href="/" class="back-home-btn" title="Ana Sayfaya Dön">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Ana Sayfa
+      </a>
+      <div class="st-brand">
+        <span class="st-orb" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
+        </span>
+        <span>SolarAgent <strong>Studio</strong></span>
+      </div>
+    </div>
+
+    <!-- Compact Multi-Agent Status Stepper -->
+    <div class="st-agent-bar" id="pipelineSteps">
+      <span class="a-pill done">1. Fatura</span>
+      <span class="a-sep">›</span>
+      <span class="a-pill done">2. PVGIS Uydu</span>
+      <span class="a-sep">›</span>
+      <span class="a-pill done">3. 3D &amp; CAD</span>
+      <span class="a-sep">›</span>
+      <span class="a-pill done">4. ROI</span>
+      <span class="a-sep">›</span>
+      <span class="a-pill done">5. DXF/PDF</span>
+      <span class="st-timing" id="pipelineTiming">— sn</span>
+    </div>
+
+    <div class="st-right">
+      <select id="demoScenarioSelect" class="st-demo-select" aria-label="Hazır Örnek Proje Seç">
+        <option value="" disabled>Örnek Senaryo Seç...</option>
+      </select>
+      <button type="button" class="st-btn st-btn-emerald" id="btnOpenSaveProject" title="Bu projeyi CRM arşivine kaydet">
+        Projeyi Kaydet
+      </button>
+      <a class="st-btn st-btn-outline" id="btnDownloadDxf" href="/api/download/dxf" download>
+        AutoCAD (.dxf)
+      </a>
+      <a class="st-btn st-btn-solar" id="btnDownloadPdf" href="/api/download/pdf" download>
+        Teklif Raporu (.pdf)
+      </a>
+      <button type="button" class="st-btn st-btn-auth" id="btnStudioAuthPill" title="Kurumsal Giriş veya CRM Portalı">
+        Kurumsal Giriş
+      </button>
+    </div>
+  </header>
+
+  <!-- DEDICATED FULL-HEIGHT WORKBENCH -->
+  <div class="workbench-shell" id="studioSection">
+    <!-- LEFT DOCK: CLEAN ARCHITECTURAL TABBED ENGINEERING PANEL -->
+    <aside class="dock-sidebar" id="setupSection">
+      <nav class="dock-tabs" id="dockStepTabs" role="tablist" aria-label="Proje Adımları">
+        <button type="button" role="tab" aria-selected="true" class="dock-tab active" data-docktab="site">
+          <span>1</span> Saha &amp; TKGM
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="dock-tab" data-docktab="bill">
+          <span>2</span> Fatura
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="dock-tab" data-docktab="eng">
+          <span>3</span> Mühendislik
+        </button>
+      </nav>
+
+      <!-- Block 1: Site & Official Live TKGM Parcel -->
+      <section class="dock-block" id="dockPaneSite">
+        <div class="db-head">
+          <div>
+            <h3>Saha &amp; TKGM Parsel Seçimi</h3>
+            <small>Canlı tapu sorgusu, PDF veya uydu çizimi</small>
+          </div>
+        </div>
+
+        <div class="seg-tabs" id="siteInputTabs">
+          <button type="button" class="m-tab active" data-sitetab="adaparsel">Ada / Parsel</button>
+          <button type="button" class="m-tab" data-sitetab="pdf">TKGM PDF</button>
+          <button type="button" class="m-tab" data-sitetab="address">Adres Ara</button>
+        </div>
+
+        <!-- Method 1: Live Cascading TKGM -->
+        <div class="site-pane" id="paneAdaParsel">
+          <div class="grid-2">
+            <div class="fg">
+              <label for="selTapuIl">İl (81 İl)</label>
+              <select id="selTapuIl" class="ui-select"><option value="">Yükleniyor...</option></select>
+            </div>
+            <div class="fg">
+              <label for="selTapuIlce">İlçe</label>
+              <select id="selTapuIlce" class="ui-select"><option value="">Önce İl Seçin</option></select>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="fg">
+              <label for="selTapuMahalle">Mahalle / Köy</label>
+              <select id="selTapuMahalle" class="ui-select"><option value="">Önce İlçe</option></select>
+            </div>
+            <div class="fg">
+              <label for="inpTapuAda">Ada</label>
+              <input type="text" id="inpTapuAda" value="19410" placeholder="0" />
+            </div>
+            <div class="fg">
+              <label for="inpTapuParsel">Parsel</label>
+              <input type="text" id="inpTapuParsel" value="10" placeholder="10" />
+            </div>
+          </div>
+          <div class="btn-row-2">
+            <button type="button" class="btn-action navy" id="btnApplyAdaParsel">
+              Parseli Getir
+            </button>
+            <button type="button" class="btn-action outline-navy" id="btnAddAdaParsel" title="Yanındaki parseli (örn. 87 + 88) mevcut sahaya ekle">
+              + Yanına Ekle
+            </button>
+          </div>
+          <div class="multi-parcel-box hidden" id="multiParcelBox">
+            <div class="mp-head">
+              <strong id="mpCountLabel">2 Parsel Seçili</strong>
+              <button type="button" class="mp-clear" id="btnClearParcels">Temizle</button>
+            </div>
+            <div class="parcel-chips" id="parcelChipsList"></div>
+            <label class="chk-row mp-merge">
+              <input type="checkbox" id="chkMergeParcels" checked />
+              <span>Bitişik sınırları birleştir (Tevhid)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Method 2: TKGM PDF / GeoJSON / KML -->
+        <div class="site-pane hidden" id="panePdf">
+          <label class="drop-area" id="parcelDropzone">
+            <input type="file" id="parcelFileInput" accept=".pdf,.geojson,.json,.kml" hidden />
+            <strong>TKGM PDF / GeoJSON / KML Yükle</strong>
+            <span>Tapu raporunu bırakın; gerçek yamuk sınır otomatik çekilir</span>
+          </label>
+        </div>
+
+        <!-- Method 3: Smart Fuzzy Address Autocomplete -->
+        <div class="site-pane hidden" id="paneAddress">
+          <div class="ac-wrap">
+            <label for="inpSmartAddress">İl, İlçe, Mahalle, OSB veya Adres</label>
+            <div class="inline-search">
+              <input type="text" id="inpSmartAddress" placeholder="Örn: İvedik OSB Ankara, Antalya..." autocomplete="off" />
+              <button type="button" class="btn-inline" id="btnSmartSearch">Bul</button>
+            </div>
+            <div class="ac-menu hidden" id="addressSuggestions"></div>
+          </div>
+          <p class="dock-tip">Konumu seçince harita uçar; tek tıkla TKGM parseli seçebilir veya çatıyı çizebilirsiniz.</p>
+        </div>
+
+        <div class="tapu-badge hidden" id="parcelMetaBadge"></div>
+      </section>
+
+      <!-- Block 2: Electricity Bill -->
+      <section class="dock-block hidden" id="dockPaneBill">
+        <div class="db-head">
+          <div>
+            <h3>Elektrik Faturası &amp; Tüketim</h3>
+            <small>PDF / Fotoğraf yükle veya elle düzenle</small>
+          </div>
+          <button type="button" class="mini-link" id="btnPreviewBill">Önizle</button>
+        </div>
+
+        <label class="drop-area compact" id="billDropzone">
+          <input type="file" id="billFileInput" accept=".pdf,.png,.jpg,.jpeg" hidden />
+          <strong id="billUploadTitle">Fatura Yükle (PDF / PNG / JPG)</strong>
+          <span>Vision LLM tüketimi ve birim fiyatı okur</span>
+        </label>
+
+        <div class="grid-2">
+          <div class="fg">
+            <label for="inpSubscriber">Abone / Firma</label>
+            <input type="text" id="inpSubscriber" value="Anadolu Tekstil San. Tic. A.Ş." />
+          </div>
+          <div class="fg">
+            <label for="inpCity">Şehir</label>
+            <input type="text" id="inpCity" value="Konya" />
+          </div>
+          <div class="fg">
+            <label for="inpMonthlyKwh">Aylık Tüketim (kWh)</label>
+            <input type="number" id="inpMonthlyKwh" value="22000" min="100" step="500" />
+          </div>
+          <div class="fg">
+            <label for="inpUnitPrice">Birim Fiyat (TL/kWh)</label>
+            <input type="number" id="inpUnitPrice" value="4.20" min="0.5" step="0.05" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Block 3: Engineering Mode & Parameters -->
+      <section class="dock-block hidden" id="dockPaneEng">
+        <div class="db-head">
+          <div>
+            <h3>Santral Tipi &amp; Mühendislik</h3>
+            <small>Çatı veya Arazi GES ayarlarını seçin</small>
+          </div>
+        </div>
+
+        <div class="mode-toggle" role="radiogroup">
+          <button type="button" class="mt-btn active" id="modeRooftop" data-mode="rooftop">
+            <strong>Çatı GES</strong>
+            <span>Fabrika / Depo</span>
+          </button>
+          <button type="button" class="mt-btn" id="modeLand" data-mode="land_parcel">
+            <strong>Arazi GES</strong>
+            <span>5m Çekme + 2P</span>
+          </button>
+        </div>
+
+        <div class="fg">
+          <div class="label-row">
+            <label>PV Panel Gücü (N-Type / Bifacial)</label>
+            <button type="button" class="mini-link" id="btnToggleCustomPanel">Özel Ölçü</button>
+          </div>
+          <div class="custom-panel-grid hidden" id="customPanelBox">
+            <div class="fg">
+              <label for="inpCustomWatt">Güç (Wp)</label>
+              <input type="number" id="inpCustomWatt" value="620" min="200" max="1000" step="5" />
+            </div>
+            <div class="fg">
+              <label for="inpCustomW">En (m)</label>
+              <input type="number" id="inpCustomW" value="1.134" min="0.5" max="2.5" step="0.005" />
+            </div>
+            <div class="fg">
+              <label for="inpCustomH">Boy (m)</label>
+              <input type="number" id="inpCustomH" value="2.382" min="0.5" max="3.5" step="0.005" />
+            </div>
+            <button type="button" class="btn-apply-custom" id="btnApplyCustomPanel">Özel Paneli Uygula</button>
+          </div>
+          <div class="watt-group" id="panelWattGroup">
+            <button type="button" class="w-pill active" data-watt="550">550 Wp</button>
+            <button type="button" class="w-pill" data-watt="585">585 Wp</button>
+            <button type="button" class="w-pill" data-watt="600">600 Wp</button>
+            <button type="button" class="w-pill" data-watt="620">620 Wp</button>
+            <button type="button" class="w-pill" data-watt="650">650 Wp</button>
+            <button type="button" class="w-pill" data-watt="700">700 Wp</button>
+          </div>
+        </div>
+
+        <!-- Rooftop Structure Type (Flat / Gable Triangular / Shed) -->
+        <div class="fg" id="roofTypeWrap">
+          <label>Çatı Modeli (3D Mimari)</label>
+          <div class="watt-group" id="roofTypeGroup">
+            <button type="button" class="w-pill active" data-rooftype="flat">Düz Çatı</button>
+            <button type="button" class="w-pill" data-rooftype="gable">Beşik (Üçgen)</button>
+            <button type="button" class="w-pill" data-rooftype="shed">Tek Eğimli</button>
+          </div>
+          <div class="roof-pitch-box hidden" id="roofPitchBox">
+            <div class="fg">
+              <label for="inpRoofPitch">Çatı Eğimi (°)</label>
+              <input type="number" id="inpRoofPitch" value="18" min="5" max="42" step="1" />
+            </div>
+            <label class="chk-row" id="gableBothWrap">
+              <input type="checkbox" id="chkGableBothSides" checked />
+              <span>İki yüze de panel döşe</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Land Table Layout (AUTO / 2P / 1P / 2L) -->
+        <div class="fg hidden" id="tableLayoutWrap">
+          <div class="label-row">
+            <label>Masa Dizilimi (Konstrüksiyon)</label>
+            <span class="layout-hint" id="tableLayoutHint">Oto: En yüksek kWp</span>
+          </div>
+          <div class="watt-group cols-4" id="tableLayoutGroup">
+            <button type="button" class="w-pill active" data-layout="AUTO" title="Parsel şekline göre 2P, 2L ve 1P arasından en yüksek gücü vereni otomatik seçer">Optimum</button>
+            <button type="button" class="w-pill" data-layout="2P" title="Alt-üst 2 dikey panel (Arazi GES standardı)">2P</button>
+            <button type="button" class="w-pill" data-layout="1P" title="Tek sıra dikey panel (Rüzgarlı/eğimli arazi)">1P</button>
+            <button type="button" class="w-pill" data-layout="2L" title="Alt-üst 2 yatay panel (Dar parseller)">2L</button>
+          </div>
+        </div>
+
+        <div class="tr-info-box" id="transformerInfoBox">
+          <div class="tr-head">
+            <strong>Trafo Köşkü (Otomatik Boyutlandırma)</strong>
+            <button type="button" class="mini-link" id="btnApplyTrBudget">+ Bütçeye Ekle</button>
+          </div>
+          <div class="tr-spec" id="trSpecText">Hesaplanıyor...</div>
+        </div>
+
+        <details class="adv-accordion">
+          <summary>Gelişmiş Mesafe, Eğim &amp; Maliyet Ayarları</summary>
+          <div class="adv-inner">
+            <div class="grid-2">
+              <div class="fg">
+                <label for="inpTilt">Panel Eğimi (°)</label>
+                <input type="number" id="inpTilt" value="15" min="0" max="60" step="0.5" />
+              </div>
+              <div class="fg" id="marginFieldWrap">
+                <label for="inpMargin">Kenar Payı (%)</label>
+                <input type="number" id="inpMargin" value="20" min="5" max="45" />
+              </div>
+              <div class="fg hidden" id="setbackFieldWrap">
+                <label for="inpSetback">Çekme Mesafesi (m)</label>
+                <input type="number" id="inpSetback" value="5.0" min="1" max="20" step="0.5" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="fg hidden" id="landRowGapWrap">
+                <label for="inpLandRowGap">Sıra Arası (m)</label>
+                <input type="number" id="inpLandRowGap" placeholder="Oto (21 Ara)" min="0.8" max="20" step="0.1" />
+              </div>
+              <div class="fg" id="roofRowGapWrap">
+                <label for="inpRoofRowGap">Sıra Arası (m)</label>
+                <input type="number" id="inpRoofRowGap" value="0.50" min="0.05" max="10" step="0.05" />
+              </div>
+              <div class="fg">
+                <label for="inpColGapCm">Panel Boşluğu (cm)</label>
+                <input type="number" id="inpColGapCm" value="5" min="1" max="50" step="1" />
+              </div>
+            </div>
+            <div class="grid-2 hidden" id="serviceGapWrap">
+              <div class="fg">
+                <label for="inpServiceEvery">Servis Yolu (Her N panel)</label>
+                <input type="number" id="inpServiceEvery" value="20" min="4" max="80" step="2" />
+              </div>
+              <div class="fg">
+                <label for="inpServiceGapM">Yol Genişliği (m)</label>
+                <input type="number" id="inpServiceGapM" value="1.5" min="0" max="10" step="0.25" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="fg">
+                <label for="inpCompany">EPC Firma Adı</label>
+                <input type="text" id="inpCompany" value="SolarAgent Mühendislik A.Ş." />
+              </div>
+              <div class="fg">
+                <label for="inpCapexPerKwp">Birim Fiyat ($/kWp)</label>
+                <input type="number" id="inpCapexPerKwp" placeholder="Oto ölçek" min="300" max="2000" step="10" disabled />
+              </div>
+            </div>
+            <div class="capex-row">
+              <label class="chk-row">
+                <input type="checkbox" id="chkAutoCapex" checked />
+                <span>Ölçeğe göre otomatik $/kWp</span>
+              </label>
+              <span class="capex-tier-badge" id="capexTierBadge">Oto</span>
+            </div>
+            <div class="grid-2">
+              <div class="fg">
+                <label for="inpDcAcRatio">Hedef DC / AC Oranı</label>
+                <input type="number" id="inpDcAcRatio" value="1.18" min="1.00" max="1.35" step="0.02" />
+              </div>
+              <div class="fg">
+                <label for="selMvVoltage">OG Şebeke Gerilimi</label>
+                <select id="selMvVoltage" class="ui-select">
+                  <option value="34.5" selected>34.5 kV (Standart)</option>
+                  <option value="31.5">31.5 kV (Bölgesel)</option>
+                  <option value="15.8">15.8 kV (Şehir İçi)</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="fg">
+                <label for="selTrType">Trafo İzolasyon Tipi</label>
+                <select id="selTrType" class="ui-select">
+                  <option value="auto" selected>Otomatik (Arazi:Yağlı / Çatı:Kuru)</option>
+                  <option value="oil_hermetic">Yağlı Tip Hermetik (ONAN)</option>
+                  <option value="dry_cast">Kuru Tip (Cast Resin)</option>
+                </select>
+              </div>
+              <div class="fg">
+                <label for="inpEnhDist">ENH Direk Mesafesi (m)</label>
+                <input type="number" id="inpEnhDist" value="0" min="0" max="20000" step="50" />
+              </div>
+            </div>
+            <div class="fg">
+              <label for="inpExtraCapexUsd">Ek Bütçe — Trafo / ENH / Hafriyat ($)</label>
+              <input type="number" id="inpExtraCapexUsd" value="0" min="0" max="50000000" step="5000" />
+            </div>
+            <label class="chk-row" id="alignEdgeWrap">
+              <input type="checkbox" id="chkAlignEdge" checked />
+              <span>Panelleri çatı kenarına paralel hizala</span>
+            </label>
+          </div>
+        </details>
+      </section>
+
+      <!-- Always-accessible Sticky Action Footer -->
+      <div class="dock-footer">
+        <label class="chk-row hitl-confirm">
+          <input type="checkbox" id="chkHitlConfirm" checked />
+          <span>Saha sınırlarını onaylıyorum (Human-in-the-Loop)</span>
+        </label>
+        <button type="button" class="btn-action solar" id="btnRunAnalysis">
+          3D Santral, CAD &amp; Teklif Hesapla →
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE: KPI STRIP, CLIMATE BAR & FULL-HEIGHT 3D / GIS / CAD STAGE -->
+    <main class="stage-workspace">
+      <!-- 4 Crisp Elevated KPI Cards -->
+      <div class="kpi-strip">
+        <article class="kpi-tile b-blue">
+          <div class="kt-head">
+            <span>KURULU GÜÇ (DC / AC)</span>
+            <em id="kpiModeChip">Çatı GES</em>
+          </div>
+          <div class="kt-val"><span id="kpiKwp">0.00</span> <small>kWp DC</small></div>
+          <div class="kt-sub" id="kpiPanelSub">— panel | — kW AC</div>
+        </article>
+
+        <article class="kpi-tile b-emerald">
+          <div class="kt-head">
+            <span>YILLIK TASARRUF</span>
+            <em id="kpiSolarSource">PVGIS</em>
+          </div>
+          <div class="kt-val"><span id="kpiSavings">0</span> <small>TL/yıl</small></div>
+          <div class="kt-sub" id="kpiProdSub">— kWh/yıl üretim</div>
+        </article>
+
+        <article class="kpi-tile b-solar">
+          <div class="kt-head">
+            <span>AMORTİSMAN (ROI)</span>
+            <em>25 Yıl Ömür</em>
+          </div>
+          <div class="kt-val"><span id="kpiPayback">0.00</span> <small>Yıl</small></div>
+          <div class="kt-sub" id="kpiRoiSub">25 Yıllık Getiri: —</div>
+        </article>
+
+        <article class="kpi-tile b-navy">
+          <div class="kt-head">
+            <span>YATIRIM &amp; İNVERTER</span>
+            <em id="kpiStringsChip">— Dizi</em>
+          </div>
+          <div class="kt-val">$<span id="kpiCapexUsd">0</span></div>
+          <div class="kt-sub" id="kpiInverterSub">İnverter: —</div>
+        </article>
+      </div>
+
+      <!-- Compact Regional Solar Angle, Irradiation & Temperature Bar -->
+      <div class="climate-bar" id="climateStrip">
+        <div class="cb-cells">
+          <div><span>KONUM</span><strong id="clCoords">37.95° K, 32.57° D</strong></div>
+          <div><span>GÜNEŞ AÇISI (ÖĞLE)</span><strong id="clAngles">Yaz 75.5° • Bahar 52.1° • Kış 28.6°</strong></div>
+          <div><span>PVGIS IŞINIM</span><strong id="clIrrad">1,945 kWh/m²/yıl</strong></div>
+          <div><span>SICAKLIK &amp; ISI KAYBI</span><strong id="clTemp">Ort. 14.5°C • %-7.3</strong></div>
+          <div class="hidden" id="clTerrainCell"><span>ARAZİ EĞİMİ &amp; RAKIM (DEM)</span><strong id="clTerrainVal">—</strong></div>
+        </div>
+        <div class="cb-footer">
+          <p id="clNoteText">Konuma özel güneş açısı ve sıcaklık analizi hesaplanıyor...</p>
+          <button type="button" class="opt-tilt-btn" id="btnApplyOptTilt">
+            Optimum Eğimi Uygula (<span id="clOptTilt">31°</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Multi-View Canvas Card -->
+      <div class="canvas-card">
+        <div class="cc-toolbar">
+          <div class="cc-tabs" role="tablist">
+            <button type="button" role="tab" aria-selected="true" class="s-tab active" data-view="view3d">
+              3D Dijital İkiz (360°)
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="s-tab" data-view="map">
+              Uydu Haritası &amp; TKGM Seç
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="s-tab" data-view="cad">
+              2D AutoCAD Paftası
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="s-tab" data-view="finance">
+              Tek Hat (SLD), BoM &amp; ROI
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="s-tab" data-view="logs">
+              LangGraph Ajan Kayıtları
+            </button>
+          </div>
+          <div class="area-readout" id="liveAreaReadout">Brüt Saha: <strong>— m²</strong></div>
+        </div>
+
+        <!-- VIEW 1: 3D DIGITAL TWIN -->
+        <div class="viewport-stage" id="view3dStage">
+          <div id="threeContainer" class="full-canvas"></div>
+          <div class="hud-tl">
+            <span class="hud-chip">3D İNTERAKTİF SANTRAL SİMÜLASYONU</span>
+            <span class="hud-sub">Sol Tık: Döndür • Tekerlek: Yakınlaştır • Sağ Tık: Kaydır</span>
+          </div>
+          <div class="hud-tr">
+            <button type="button" class="hud-btn" id="btn3dPerspective">Perspektif</button>
+            <button type="button" class="hud-btn" id="btn3dTop">Kuşbakışı</button>
+            <button type="button" class="hud-btn" id="btn3dClose">Yakın Çekim</button>
+            <button type="button" class="hud-btn hidden" id="btn3dTerrainExag" title="3D arazi tepe/çukur eğimini 2.5 kat belirginleştir">Eğim 2.5×</button>
+            <button type="button" class="hud-btn active" id="btn3dAutoRotate">Oto-Döndür ↻</button>
+          </div>
+          <div class="hud-sun-dock">
+            <div class="season-pills" id="seasonPills">
+              <button type="button" class="sn-btn active" data-season="summer">Yaz</button>
+              <button type="button" class="sn-btn" data-season="equinox">Bahar</button>
+              <button type="button" class="sn-btn" data-season="winter">Kış</button>
+            </div>
+            <button type="button" class="sun-play-btn" id="btnPlaySun">▶ Oynat</button>
+            <input type="range" id="sunHourSlider" min="6" max="19" step="0.1" value="13.0" aria-label="Güneş Saati" />
+            <span class="sun-time-txt" id="sunHourLabel">13:00 • Açı: 71.2°</span>
+          </div>
+        </div>
+
+        <!-- VIEW 2: SATELLITE MAP & ONE-CLICK TKGM -->
+        <div class="viewport-stage hidden" id="mapStage">
+          <div class="map-top-bar">
+            <div class="map-search-box">
+              <input type="text" id="inpMapSearch" placeholder="Haritada adres, ilçe veya OSB ara..." />
+              <button type="button" id="btnMapSearch">Uç</button>
+            </div>
+            <div class="map-btn-row">
+              <button type="button" class="hud-btn solar" id="btnClickTkgmParcel">TKGM Parsel Seç</button>
+              <button type="button" class="hud-btn emerald" id="btnClickAddTkgmParcel" title="Yanındaki parseli tıklayarak sahaya ekle">+ Parsel Ekle</button>
+              <button type="button" class="hud-btn" id="btnDrawOuter">Serbest Çiz</button>
+              <button type="button" class="hud-btn" id="btnDrawObstacle">+ Engel</button>
+              <button type="button" class="hud-btn emerald hidden" id="btnFinishDraw">Tamamla ✓</button>
+              <button type="button" class="hud-btn" id="btnClearObstacles">Engel Sil</button>
+              <button type="button" class="hud-btn" id="btnToggleMapLayer" title="Uydu sağlayıcısını değiştir">Uydu: Google</button>
+            </div>
+          </div>
+          <div id="satelliteMap" class="full-canvas"></div>
+          <div class="map-hint-bar" id="mapHintBar">
+            Türkiye'de herhangi bir tarla/arsanın resmi sınırını almak için <strong>Haritada Tıkla → TKGM Parsel Seç</strong> butonunu kullanın.
+          </div>
+        </div>
+
+        <!-- VIEW 3: 2D AUTOCAD PAFTASI -->
+        <div class="viewport-stage hidden" id="cadStage">
+          <div class="hud-tl">
+            <span class="hud-chip">AUTOCAD R2010 / SOLIDWORKS TEKNİK PAFTA (1:1 METRE)</span>
+          </div>
+          <div class="hud-tr">
+            <button type="button" class="hud-btn" id="btnCadZoomIn">+</button>
+            <button type="button" class="hud-btn" id="btnCadZoomOut">−</button>
+            <button type="button" class="hud-btn" id="btnCadReset">Sığdır</button>
+          </div>
+          <canvas id="cadCanvas"></canvas>
+          <div class="cad-bottom-bar">
+            <div class="cad-legend">
+              <span><i class="lg-dot roof"></i> Dış Sınır</span>
+              <span><i class="lg-dot usable"></i> Çekme / Net</span>
+              <span><i class="lg-dot obs"></i> Engel</span>
+              <span><i class="lg-dot panel"></i> PV Panel</span>
+              <span><i class="lg-dot tr"></i> Trafo Köşkü</span>
+              <span><i class="lg-dot inv"></i> İnvertör</span>
+              <span><i class="lg-dot cable"></i> AC Kablo</span>
+            </div>
+            <div class="cad-xy" id="cadHoverCoords">X: 0.0m | Y: 0.0m</div>
+          </div>
+        </div>
+
+        <!-- VIEW 4: FINANCIAL CHARTS -->
+        <div class="analytics-stage hidden" id="financeStage">
+          <div class="charts-grid">
+            <div class="chart-panel">
+              <h4>12 Aylık PVGIS Güneş Elektrik Üretimi (kWh)</h4>
+              <div class="chart-wrap"><canvas id="monthlyChart"></canvas></div>
+            </div>
+            <div class="chart-panel">
+              <h4>25 Yıllık Kümülatif Nakit Akışı (%0.5/Yıl Panel Yaşlanması Dahil — TL)</h4>
+              <div class="chart-wrap"><canvas id="cashflowChart"></canvas></div>
+            </div>
+          </div>
+          <div class="sld-card">
+            <div class="sld-head">
+              <div>
+                <h4>Otomatik Elektriksel Tek Hat Şeması (SLD — IEC 60617)</h4>
+                <small id="sldSubtitle">PV Dizileri → DC Koruma → İnvertör → AG Pano → Trafo Köşkü → OG Şebeke</small>
+              </div>
+              <button type="button" class="mini-link" id="btnDownloadSld">Tek Hat (.svg) İndir</button>
+            </div>
+            <div class="sld-canvas-wrap" id="sldContainer"></div>
+          </div>
+          <div class="bom-card">
+            <h4>Otomatik Malzeme Listesi (BoM) &amp; Elektriksel Ekipman Özeti</h4>
+            <table class="bom-table">
+              <thead>
+                <tr>
+                  <th>Ekipman / Kalem</th>
+                  <th>Teknik Özellik</th>
+                  <th>Miktar / Tahmin</th>
+                </tr>
+              </thead>
+              <tbody id="bomTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- VIEW 5: MULTI-AGENT LOGS -->
+        <div class="analytics-stage hidden" id="logsStage">
+          <div class="logs-head">
+            <h4>LangGraph Çoklu Ajan (Supervisor-Worker) Yürütme Kayıtları</h4>
+            <span class="co2-pill" id="co2Badge">CO₂ Kazancı: — ton/yıl</span>
+          </div>
+          <div class="logs-list" id="agentLogsList"></div>
+        </div>
+      </div>
+
+      <!-- Executive Summary Footer Strip -->
+      <div class="summary-bar">
+        <div class="sb-text">
+          <span class="sb-tag">YÖNETİCİ ÖZETİ</span>
+          <p id="executiveSummaryText">Hesaplanıyor...</p>
+        </div>
+        <div class="sb-actions">
+          <a class="btn-action outline-dark" id="btnDownloadDxfBottom" href="/api/download/dxf" download>AutoCAD (.dxf)</a>
+          <button type="button" class="btn-action outline-dark" id="btnDownloadSldBottom">Tek Hat (.svg)</button>
+          <a class="btn-action solar" id="btnDownloadPdfBottom" href="/api/download/pdf" download>Teklif Raporu (.pdf)</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Bill Preview Modal (<dialog>) -->
+  <dialog id="billPreviewDialog" closedby="any" class="preview-dialog">
+    <div class="dlg-head">
+      <strong>Elektrik Faturası Önizlemesi</strong>
+      <button type="button" class="dlg-close" id="btnCloseDialog">✕</button>
+    </div>
+    <div class="dlg-body">
+      <img id="dialogBillImage" src="/assets/sample_bills/konya_tekstil_fatura.png" alt="Elektrik Faturası" />
+    </div>
+  </dialog>
+
+  <!-- Inline Corporate Login Modal (<dialog>) -->
+  <dialog id="studioLoginDialog" closedby="any" class="saas-dialog">
+    <div class="dlg-head">
+      <strong>Kurumsal Hesap Girişi (Admin / Mühendis / Satış)</strong>
+      <button type="button" class="dlg-close" id="btnCloseLoginDlg">✕</button>
+    </div>
+    <form id="studioLoginForm" class="saas-dlg-body">
+      <div class="fg">
+        <label for="stLoginEmail">Kurumsal E-Posta</label>
+        <input type="email" id="stLoginEmail" value="admin@solaragent.ai" required />
+      </div>
+      <div class="fg">
+        <label for="stLoginPassword">Şifre</label>
+        <input type="password" id="stLoginPassword" value="Admin2026!" required />
+      </div>
+      <div class="dlg-err hidden" id="stLoginErr"></div>
+      <button type="submit" class="btn-action navy">Giriş Yap →</button>
+
+      <div class="st-quick-roles">
+        <small>Tek Tıkla Hızlı Rol Seçimi:</small>
+        <div class="watt-group">
+          <button type="button" class="w-pill st-qrole" data-email="admin@solaragent.ai" data-pw="Admin2026!">Admin</button>
+          <button type="button" class="w-pill st-qrole" data-email="muhendis@solaragent.ai" data-pw="Muhendis2026!">Mühendis</button>
+          <button type="button" class="w-pill st-qrole" data-email="satis@solaragent.ai" data-pw="Satis2026!">Satıcı</button>
+        </div>
+      </div>
+      <a href="/admin.html" class="portal-jump-link">Yönetim &amp; Teklif CRM Portalına Git ↗</a>
+    </form>
+  </dialog>
+
+  <!-- Save Project to CRM Modal (<dialog>) -->
+  <dialog id="saveProjectDialog" closedby="any" class="saas-dialog">
+    <div class="dlg-head">
+      <strong id="saveDlgHeading">Projeyi CRM Arşivine Kaydet</strong>
+      <button type="button" class="dlg-close" id="btnCloseSaveDlg">✕</button>
+    </div>
+    <form id="saveProjectForm" class="saas-dlg-body">
+      <div class="fg">
+        <label for="svProjTitle">Proje Başlığı</label>
+        <input type="text" id="svProjTitle" placeholder="Örn: Diyarbakır Çınar 134/1 Arazi GES" required />
+      </div>
+      <div class="grid-2">
+        <div class="fg">
+          <label for="svProjCustomer">Müşteri / Firma</label>
+          <input type="text" id="svProjCustomer" required />
+        </div>
+        <div class="fg">
+          <label for="svProjStatus">Teklif Durumu</label>
+          <select id="svProjStatus" class="ui-select">
+            <option value="draft">Taslak</option>
+            <option value="engineering_review">Mühendislik İncelemede</option>
+            <option value="proposal_sent" selected>Müşteriye Teklif Sunuldu</option>
+            <option value="approved">Onaylandı / Sözleşme</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="fg">
+          <label for="svProjDiscount">Ticari İndirim (%)</label>
+          <input type="number" id="svProjDiscount" value="0" min="0" max="40" step="0.5" />
+        </div>
+        <div class="fg">
+          <label>Kaydedilecek Özet</label>
+          <div class="sv-summary-pill" id="svProjSummaryPill">— kWp • $—</div>
+        </div>
+      </div>
+      <div class="fg">
+        <label for="svProjNotes">Saha / Müşteri Notu</label>
+        <input type="text" id="svProjNotes" placeholder="Trafo bağlantı noktası, çatı durumu veya teklif notu..." />
+      </div>
+      <div class="dlg-err hidden" id="svProjErr"></div>
+      <div class="btn-row-2">
+        <button type="submit" class="btn-action solar" id="btnConfirmSaveProj">Arşive Kaydet ✓</button>
+        <a href="/admin.html" class="btn-action outline-navy">CRM Panelini Aç ↗</a>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="st-toast hidden" id="studioToast"></div>
+
+  <script type="module" src="/scene3d.js?v=4.1"></script>
+  <script src="/app.js?v=4.1" defer></script>
+</body>
+</html>

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SolarAgent Portal — Kurumsal Yönetim, Teklif CRM &amp; Mühendislik Paneli</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/admin.css?v=4.3" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- TOP CORPORATE BAR -->
+  <header class="portal-topbar">
+    <div class="pt-left">
+      <a href="/" class="pt-back">← Ana Sayfa</a>
+      <div class="pt-brand">
+        <span class="pt-orb" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
+        </span>
+        <span>SolarAgent <strong>Kurumsal Portal</strong></span>
+      </div>
+      <span class="role-chip hidden" id="topRoleBadge">Admin</span>
+    </div>
+
+    <div class="pt-right">
+      <a href="/studio.html" class="pt-btn pt-btn-solar">+ Yeni 3D Proje (Stüdyo) →</a>
+      <div class="user-bar hidden" id="topUserBar">
+        <span id="topUserName">—</span>
+        <button type="button" class="pt-btn pt-btn-outline" id="btnLogout">Çıkış Yap</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: CORPORATE LOGIN SCREEN -->
+  <main class="login-shell" id="loginView">
+    <div class="login-grid">
+      <section class="login-pitch">
+        <span class="lp-kicker">B2B GES EPC YÖNETİM PLATFORMU</span>
+        <h1>Satış, Mühendislik ve Fiyatlandırma Tek Merkezde</h1>
+        <p>
+          3D Dijital İkiz stüdyosunda hazırlanan tüm çatı ve TKGM arazi GES projelerini arşivleyin,
+          müşteri teklif durumlarını takip edin ve şirket birim maliyetlerini tek ekrandan yönetin.
+        </p>
+
+        <div class="role-cards">
+          <div class="rc-item">
+            <strong>Sistem Yöneticisi (Admin)</strong>
+            <span>USD/TRY kuru, MW ölçek $/kWp fiyatları, panel kataloğu, satış indirim limiti ve ekip yönetimi.</span>
+          </div>
+          <div class="rc-item">
+            <strong>GES Proje Mühendisi</strong>
+            <span>3D/CAD teknik inceleme, trafo &amp; BoM doğrulaması, projeleri 3D stüdyoda revize etme ve teknik onay.</span>
+          </div>
+          <div class="rc-item">
+            <strong>EPC Satış Temsilcisi</strong>
+            <span>Hızlı müşteri teklifi oluşturma, yetki dahilinde indirim tanımlama ve sözleşme hunisi (CRM) takibi.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="login-card">
+        <h2>Kurumsal Hesap Girişi</h2>
+        <p class="lc-sub">E-posta ve şifrenizle giriş yapın veya hızlı demo hesabını seçin.</p>
+
+        <form id="loginForm" class="login-form">
+          <div class="fg">
+            <label for="inpLoginEmail">Kurumsal E-Posta</label>
+            <input type="email" id="inpLoginEmail" value="admin@solaragent.ai" required autocomplete="username" />
+          </div>
+          <div class="fg">
+            <label for="inpLoginPassword">Şifre</label>
+            <input type="password" id="inpLoginPassword" value="Admin2026!" required autocomplete="current-password" />
+          </div>
+          <div class="login-err hidden" id="loginErrorBox"></div>
+          <button type="submit" class="btn-primary full" id="btnLoginSubmit">Giriş Yap →</button>
+        </form>
+
+        <div class="quick-demo-box">
+          <span>Hızlı Rol Testi (Tek Tıkla Giriş):</span>
+          <div class="qd-btns">
+            <button type="button" class="qd-role-btn" data-email="admin@solaragent.ai" data-pw="Admin2026!">
+              <strong>Admin</strong>
+              <small>Tam Yetki</small>
+            </button>
+            <button type="button" class="qd-role-btn" data-email="muhendis@solaragent.ai" data-pw="Muhendis2026!">
+              <strong>Mühendis</strong>
+              <small>Teknik Onay</small>
+            </button>
+            <button type="button" class="qd-role-btn" data-email="satis@solaragent.ai" data-pw="Satis2026!">
+              <strong>Satıcı</strong>
+              <small>Teklif &amp; CRM</small>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- VIEW 2: AUTHENTICATED PORTAL WORKSPACE -->
+  <div class="portal-shell hidden" id="portalView">
+    <aside class="portal-sidebar">
+      <div class="ps-profile">
+        <div class="ps-avatar" id="sideAvatar">MK</div>
+        <div>
+          <strong id="sideFullName">Muhammed Taha Karatopak</strong>
+          <small id="sideTitle">Kurucu &amp; Sistem Yöneticisi</small>
+        </div>
+      </div>
+
+      <nav class="ps-nav" id="portalNav">
+        <button type="button" class="ps-tab active" data-ptab="projects">
+          Projeler &amp; Teklif CRM
+        </button>
+        <button type="button" class="ps-tab" data-ptab="pricing">
+          Şirket Fiyat, Kur &amp; Katalog
+        </button>
+        <button type="button" class="ps-tab admin-only" data-ptab="users">
+          Ekip &amp; Kullanıcı Yönetimi
+        </button>
+        <button type="button" class="ps-tab admin-only" data-ptab="audit">
+          Sistem Denetim Kayıtları
+        </button>
+      </nav>
+
+      <div class="ps-company-box">
+        <span>AKTİF EPC FİRMASI</span>
+        <strong id="sideCompanyName">SolarAgent Mühendislik A.Ş.</strong>
+        <small id="sideRateInfo">Kur: 1$ = 34.50 TL • Maks İndirim: %8</small>
+      </div>
+    </aside>
+
+    <main class="portal-main">
+      <!-- TAB 1: PROJECTS & CRM PIPELINE -->
+      <section class="p-pane" id="paneProjects">
+        <div class="pane-head">
+          <div>
+            <h2>GES Proje Arşivi &amp; Teklif CRM Hunisi</h2>
+            <p>Kaydedilen tüm çatı ve arazi fizibilitelerini takip edin, durum güncelleyin veya tek tıkla 3D Stüdyoda yeniden açın.</p>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="act-btn" id="btnExportCsv">Excel / CSV İndir ↓</button>
+            <a href="/studio.html" class="btn-primary">+ Stüdyoda Yeni Teklif Üret</a>
+          </div>
+        </div>
+
+        <div class="kpi-row">
+          <article class="p-kpi blue">
+            <span>AKTİF TEKLİF HAVUZU (PIPELINE)</span>
+            <strong id="mPipelineUsd">$0</strong>
+            <small id="mTotalProjects">0 kayıtlı proje</small>
+          </article>
+          <article class="p-kpi emerald">
+            <span>ONAYLANAN SÖZLEŞMELER</span>
+            <strong id="mApprovedUsd">$0</strong>
+            <small id="mApprovedCount">0 onaylı proje</small>
+          </article>
+          <article class="p-kpi amber">
+            <span>TOPLAM PROJELENDİRİLEN GÜÇ</span>
+            <strong id="mTotalMwp">0.00 MWp</strong>
+            <small id="mTotalKwpSub">0 kWp DC kapasite</small>
+          </article>
+          <article class="p-kpi navy">
+            <span>AKTİF EKİP &amp; KUR</span>
+            <strong id="mRateVal">34.50 TL/$</strong>
+            <small id="mActiveUsers">3 aktif kullanıcı</small>
+          </article>
+        </div>
+
+        <div class="portal-charts-row">
+          <div class="p-chart-card">
+            <h4>Teklif Hunisi Durum Dağılımı (Adet)</h4>
+            <div class="p-chart-wrap"><canvas id="crmStatusChart"></canvas></div>
+          </div>
+          <div class="p-chart-card">
+            <h4>Kayıtlı Projeler Kurulu Güç (kWp DC) &amp; Bütçe (Bin $)</h4>
+            <div class="p-chart-wrap"><canvas id="crmPowerChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="crm-toolbar">
+          <div class="status-filters" id="statusFilterGroup">
+            <button type="button" class="sf-pill active" data-status="">Tümü</button>
+            <button type="button" class="sf-pill" data-status="draft">Taslak</button>
+            <button type="button" class="sf-pill" data-status="engineering_review">Mühendislik Onayı</button>
+            <button type="button" class="sf-pill" data-status="proposal_sent">Teklif Sunuldu</button>
+            <button type="button" class="sf-pill" data-status="approved">Onaylandı</button>
+            <button type="button" class="sf-pill" data-status="rejected">İptal</button>
+          </div>
+          <div class="crm-search">
+            <input type="text" id="inpProjectSearch" placeholder="Proje kodu, müşteri, şehir veya parsel ara..." />
+          </div>
+        </div>
+
+        <div class="card-table-wrap">
+          <table class="crm-table">
+            <thead>
+              <tr>
+                <th>Kod</th>
+                <th>Proje &amp; Müşteri</th>
+                <th>Teknik Kapasite</th>
+                <th>Teklif Tutarı &amp; ROI</th>
+                <th>Sorumlu</th>
+                <th>Teklif Durumu</th>
+                <th>İşlemler</th>
+              </tr>
+            </thead>
+            <tbody id="projectsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 2: COMPANY PRICING, FX RATE & PANEL CATALOG -->
+      <section class="p-pane hidden" id="panePricing">
+        <div class="pane-head">
+          <div>
+            <h2>Şirket Anahtar Teslim Birim Fiyat, Kur &amp; Panel Kataloğu</h2>
+            <p>Burada yapılan güncellemeler 3D Mühendislik Stüdyosundaki tüm otomatik maliyet ve PDF teklif hesaplarına anında uygulanır.</p>
+          </div>
+          <span class="readonly-notice hidden" id="pricingReadonlyBadge">Salt Okunur (Yalnızca Admin Değiştirebilir)</span>
+        </div>
+
+        <div class="logo-upload-card">
+          <div class="lu-preview" id="companyLogoPreviewBox">
+            <img id="companyLogoImg" class="hidden" alt="Şirket Logosu" />
+            <span id="companyLogoPlaceholder">Henüz özel şirket logosu yüklenmedi</span>
+          </div>
+          <div class="lu-info">
+            <h3>Müşteri PDF Teklif Logosu (White-Label Marka)</h3>
+            <p>Şirketinizin PNG veya JPG logosunu yüklediğinizde, üretilen tüm müşteri teklif PDF'lerinin sağ üst köşesine ve yazdırılabilir teklif özetlerine otomatik basılır.</p>
+            <div class="row-actions" id="logoActionsWrap">
+              <label class="btn-primary" style="cursor:pointer;">
+                <input type="file" id="inpLogoFile" accept=".png,.jpg,.jpeg,.webp" hidden />
+                Logo Yükle (.PNG / .JPG)
+              </label>
+              <button type="button" class="act-btn danger hidden" id="btnRemoveLogo">Logoyu Kaldır</button>
+            </div>
+          </div>
+        </div>
+
+        <form id="pricingForm" class="settings-card">
+          <div class="sc-section">
+            <h3>Kurumsal Kimlik &amp; Finansal Parametreler</h3>
+            <div class="grid-3">
+              <div class="fg">
+                <label for="setCompanyName">EPC Firma Ünvanı (PDF Teklif Başlığı)</label>
+                <input type="text" id="setCompanyName" required />
+              </div>
+              <div class="fg">
+                <label for="setUsdTry">Canlı Hesaplama Kuru (USD / TRY)</label>
+                <input type="number" id="setUsdTry" step="0.05" min="5" max="200" required />
+              </div>
+              <div class="fg">
+                <label for="setMaxDiscount">Satış Temsilcisi Maks. İndirim Yetkisi (%)</label>
+                <input type="number" id="setMaxDiscount" step="0.5" min="0" max="35" required />
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="fg">
+                <label for="setEnabledWatts">Aktif Panel Kataloğu (Wp, virgülle)</label>
+                <input type="text" id="setEnabledWatts" placeholder="550,585,600,620,650,700" required />
+              </div>
+              <div class="fg">
+                <label for="setPhone">Kurumsal Telefon</label>
+                <input type="text" id="setPhone" />
+              </div>
+              <div class="fg">
+                <label for="setEmail">Teklif E-Posta</label>
+                <input type="email" id="setEmail" />
+              </div>
+            </div>
+          </div>
+
+          <div class="sc-section">
+            <h3>Arazi GES Ölçek Bazlı Birim Maliyetler ($ / kWp)</h3>
+            <div class="grid-4">
+              <div class="fg">
+                <label for="setLandSmall">Küçük Arazi (&lt; 500 kWp)</label>
+                <input type="number" id="setLandSmall" step="5" min="300" max="2000" required />
+              </div>
+              <div class="fg">
+                <label for="setLand500kw">Orta Ölçek (0.5 – 2 MWp)</label>
+                <input type="number" id="setLand500kw" step="5" min="300" max="2000" required />
+              </div>
+              <div class="fg">
+                <label for="setLand2mw">MW Ölçeği (2 – 5 MWp)</label>
+                <input type="number" id="setLand2mw" step="5" min="300" max="2000" required />
+              </div>
+              <div class="fg">
+                <label for="setLand5mw">Büyük Santral (5+ MWp)</label>
+                <input type="number" id="setLand5mw" step="5" min="300" max="2000" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="sc-section">
+            <h3>Çatı GES Ölçek Bazlı Birim Maliyetler ($ / kWp)</h3>
+            <div class="grid-3">
+              <div class="fg">
+                <label for="setRoofSmall">Standart Çatı (&lt; 250 kWp)</label>
+                <input type="number" id="setRoofSmall" step="5" min="300" max="2000" required />
+              </div>
+              <div class="fg">
+                <label for="setRoof250kw">Orta Sanayi Çatı (250 – 1000 kWp)</label>
+                <input type="number" id="setRoof250kw" step="5" min="300" max="2000" required />
+              </div>
+              <div class="fg">
+                <label for="setRoof1mw">Büyük Fabrika Çatısı (1+ MWp)</label>
+                <input type="number" id="setRoof1mw" step="5" min="300" max="2000" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="sc-foot">
+            <span id="settingsUpdatedMeta">Son güncelleme: —</span>
+            <button type="submit" class="btn-primary" id="btnSaveSettings">Fiyat ve Katalog Ayarlarını Kaydet</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- TAB 3: TEAM & USER MANAGEMENT (ADMIN ONLY) -->
+      <section class="p-pane hidden" id="paneUsers">
+        <div class="pane-head">
+          <div>
+            <h2>Ekip &amp; Rol Yetki Yönetimi (RBAC)</h2>
+            <p>Şirketinizdeki satış temsilcileri, GES proje mühendisleri ve yöneticiler için kurumsal hesap tanımlayın.</p>
+          </div>
+        </div>
+
+        <div class="users-layout">
+          <div class="card-table-wrap">
+            <table class="crm-table">
+              <thead>
+                <tr>
+                  <th>Ad Soyad &amp; Ünvan</th>
+                  <th>E-Posta</th>
+                  <th>Yetki Rolü</th>
+                  <th>Durum</th>
+                  <th>İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody"></tbody>
+            </table>
+          </div>
+
+          <form id="createUserForm" class="new-user-card">
+            <h3>+ Yeni Ekip Üyesi Ekle</h3>
+            <div class="fg">
+              <label for="nuName">Ad Soyad</label>
+              <input type="text" id="nuName" placeholder="Örn: Mehmet Demir" required />
+            </div>
+            <div class="fg">
+              <label for="nuEmail">Kurumsal E-Posta</label>
+              <input type="email" id="nuEmail" placeholder="mehmet@solaragent.ai" required />
+            </div>
+            <div class="fg">
+              <label for="nuPassword">Başlangıç Şifresi</label>
+              <input type="text" id="nuPassword" placeholder="En az 6 karakter" required minlength="6" />
+            </div>
+            <div class="fg">
+              <label for="nuRole">Sistem Rolü</label>
+              <select id="nuRole" class="ui-select">
+                <option value="sales">EPC Satış Temsilcisi (Satıcı)</option>
+                <option value="engineer">GES Proje Mühendisi</option>
+                <option value="admin">Sistem Yöneticisi (Admin)</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label for="nuTitle">Görev / Ünvan</label>
+              <input type="text" id="nuTitle" placeholder="Örn: Saha Satış Uzmanı" />
+            </div>
+            <button type="submit" class="btn-primary full">Kullanıcı Oluştur</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 4: SYSTEM AUDIT LOGS (ADMIN ONLY) -->
+      <section class="p-pane hidden" id="paneAudit">
+        <div class="pane-head">
+          <div>
+            <h2>Sistem Güvenlik &amp; İşlem Kayıtları (Audit Trail)</h2>
+            <p>Girişler, oluşturulan teklifler, fiyat değişiklikleri ve kullanıcı işlemleri kronolojik olarak kayıt altına alınır.</p>
+          </div>
+        </div>
+        <div class="card-table-wrap">
+          <table class="crm-table">
+            <thead>
+              <tr>
+                <th>Tarih (UTC)</th>
+                <th>Kullanıcı</th>
+                <th>Rol</th>
+                <th>İşlem Tipi</th>
+                <th>Detay</th>
+              </tr>
+            </thead>
+            <tbody id="auditTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- PROJECT DETAIL, DISCOUNT & BOM MODAL -->
+  <dialog id="projectEditDialog" class="p-dialog">
+    <div class="pd-head">
+      <strong id="pdTitle">Proje Detayı &amp; Ticari Teklif Ayarı</strong>
+      <button type="button" class="pd-close" id="btnCloseProjDialog">✕</button>
+    </div>
+    <form id="projectEditForm" class="pd-body">
+      <input type="hidden" id="editProjId" />
+      <div class="grid-2">
+        <div class="fg">
+          <label for="editProjTitle">Proje Başlığı</label>
+          <input type="text" id="editProjTitle" required />
+        </div>
+        <div class="fg">
+          <label for="editProjStatus">Teklif Durumu</label>
+          <select id="editProjStatus" class="ui-select">
+            <option value="draft">Taslak</option>
+            <option value="engineering_review">Mühendislik İncelemede</option>
+            <option value="proposal_sent">Müşteriye Teklif Sunuldu</option>
+            <option value="approved">Onaylandı / Sözleşme</option>
+            <option value="rejected">İptal / Kaybedildi</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="fg">
+          <label for="editProjDiscount">Ticari İndirim Oranı (%)</label>
+          <input type="number" id="editProjDiscount" min="0" max="40" step="0.5" />
+          <small id="editDiscountHint">Satış yetki limiti: %8</small>
+        </div>
+        <div class="fg">
+          <label>Net Teklif Fiyatı</label>
+          <div class="price-preview" id="editPricePreview">$0</div>
+        </div>
+      </div>
+      <div class="fg">
+        <label for="editProjNotes">Müşteri / Mühendislik Notları</label>
+        <textarea id="editProjNotes" rows="3" placeholder="Saha trafo mesafesi, çatı statik durumu veya müşteri revizyon notu..."></textarea>
+      </div>
+      <div class="pd-bom-box" id="editProjSummaryBox"></div>
+      <div class="pd-foot">
+        <div class="row-actions">
+          <a href="/studio.html" class="pt-btn pt-btn-navy" id="editOpenInStudioBtn">3D Stüdyoda Aç →</a>
+          <button type="button" class="act-btn" id="btnPrintProjectQuote">Teklif Özeti Yazdır 🖨</button>
+        </div>
+        <button type="submit" class="btn-primary">Değişiklikleri Kaydet</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast hidden" id="portalToast"></div>
+
+  <script src="/admin.js?v=4.3" defer></script>
+</body>
+</html>
