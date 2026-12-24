@@ -89,6 +89,10 @@ solar_agent_project/
 │   ├── geometry_cad.py           # Shapely layout, transformer/inverter/cable CAD & .dxf
 │   └── financial.py              # Live scale-tiered CAPEX, 25Y ROI & ReportLab .pdf
 ├── assets/                       # Sample industrial bills, TKGM parcels & architecture diagram
+├── final_deliverables/           # Final SE423 & IE344 reports (.pdf/.docx), slides & script
+├── docs/
+│   ├── midterm/                  # Archived midterm proposals (SE423 & IE344)
+│   └── archive/                  # Course template & planning docs
 └── tests/
     ├── run_benchmark.py          # 5-scenario multi-agent evaluation suite
     └── test_saas_paket3.py       # 8-suite RBAC, approval chat, AI bot & CRM integration tests
